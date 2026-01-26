@@ -1,0 +1,123 @@
+{
+  "app": {
+    "name": "منڈی-مترا: وکست بھارت کے لیے ڈیجیٹل لائف لائن",
+    "tagline": "وکست بھارت 2047",
+    "description": "AI سے چلنے والی مارکیٹ انٹیلیجنس کے ذریعے 8.6 کروڑ کسانوں کو بااختیار بنانا"
+  },
+  "header": {
+    "appName": "منڈی-مترا: وکست بھارت کے لیے ڈیجیٹل لائف لائن",
+    "tagline": "وکست بھارت 2047",
+    "farmerName": "ہاردک پٹیل",
+    "currentTime": "موجودہ وقت"
+  },
+  "ai": {
+    "recommendation": "AI سفارش",
+    "profitAmount": "₹24,000",
+    "afterCosts": "ٹرانسپورٹ کی لاگت کے بعد",
+    "confidence": "AI اعتماد",
+    "profitMargin": "منافع کا مارجن",
+    "roi": "ROI",
+    "recommendationText": "موجودہ مارکیٹ تجزیے کی بنیاد پر، کالوپور منڈی آپ کے 500 کلو لوڈ کے لیے بہترین منافع کا موقع فراہم کرتی ہے۔"
+  },
+  "market": {
+    "intelligence": "مارکیٹ انٹیلیجنس",
+    "live": "لائیو",
+    "alerts": {
+      "priceUp": "کالوپور کی قیمتیں 8% بڑھیں",
+      "lowCrowd": "جمال پور میں کم بھیڑ",
+      "rain": "11 بجے بارش"
+    },
+    "timeAgo": {
+      "justNow": "ابھی",
+      "minsAgo": "{{count}} منٹ پہلے",
+      "hoursAgo": "{{count}} گھنٹے پہلے",
+      "daysAgo": "{{count}} دن پہلے"
+    }
+  },
+  "mandi": {
+    "comparison": "منڈی موازنہ",
+    "distance": "{{distance}} کلومیٹر",
+    "travelTime": "{{time}} منٹ",
+    "pricePerKg": "₹{{price}}/کلو",
+    "aiScore": "AI سکور: {{score}}",
+    "demand": "مانگ",
+    "volume": "حجم: {{volume}} ٹن",
+    "waitTime": "انتظار: {{time}} منٹ",
+    "buyers": "{{count}} خریدار",
+    "bestChoice": "بہترین انتخاب",
+    "navigateToBestDeal": "بہترین ڈیل پر جائیں",
+    "names": {
+      "kalupur": "کالوپور منڈی",
+      "jamalpur": "جمال پور منڈی",
+      "naroda": "نروڈا منڈی"
+    },
+    "demandLevels": {
+      "high": "زیادہ",
+      "medium": "درمیانہ",
+      "low": "کم"
+    }
+  },
+  "profit": {
+    "calculator": "منافع کیلکولیٹر",
+    "revenue": "آمدنی",
+    "costs": "اخراجات",
+    "fuel": "ایندھن",
+    "mandiTax": "منڈی ٹیکس",
+    "labor": "مزدوری",
+    "tolls": "ٹول",
+    "waitTime": "انتظار کا وقت",
+    "netProfit": "خالص منافع",
+    "breakdown": "اخراجات کی تفصیل"
+  },
+  "footer": {
+    "tagline": "8.6 کروڑ کسانوں کو بااختیار بنانا",
+    "technologies": {
+      "awsBedrock": "AWS Bedrock",
+      "realTimeAnalytics": "ریئل ٹائم اینالیٹکس",
+      "hyperLocalIntelligence": "ہائپر لوکل انٹیلیجنس"
+    }
+  },
+  "common": {
+    "loading": "لوڈ ہو رہا ہے...",
+    "error": "خرابی",
+    "retry": "دوبارہ کوشش کریں",
+    "close": "بند کریں",
+    "save": "محفوظ کریں",
+    "cancel": "منسوخ کریں",
+    "confirm": "تصدیق کریں",
+    "yes": "ہاں",
+    "no": "نہیں",
+    "ok": "ٹھیک ہے",
+    "back": "واپس",
+    "next": "اگلا",
+    "previous": "پچھلا",
+    "search": "تلاش کریں",
+    "filter": "فلٹر",
+    "sort": "ترتیب دیں",
+    "refresh": "ریفریش کریں"
+  },
+  "theme": {
+    "light": "لائٹ موڈ",
+    "dark": "ڈارک موڈ",
+    "republicDay": "یوم جمہوریہ تھیم",
+    "changeTheme": "تھیم تبدیل کریں"
+  },
+  "language": {
+    "changeLanguage": "زبان تبدیل کریں",
+    "english": "English",
+    "hindi": "हिन्दी",
+    "gujarati": "ગુજરાતી",
+    "tamil": "தமிழ்",
+    "telugu": "తెలుగు",
+    "bengali": "বাংলা",
+    "arabic": "العربية",
+    "urdu": "اردو"
+  },
+  "accessibility": {
+    "skipToContent": "اصل مواد پر جائیں",
+    "openMenu": "مینو کھولیں",
+    "closeMenu": "مینو بند کریں",
+    "toggleTheme": "تھیم ٹوگل کریں",
+    "changeLanguage": "زبان تبدیل کریں"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "app": {
+    "name": "మండి-మిత్రా: వికసిత్ భారత్ కోసం డిజిటల్ జీవనరేఖ",
+    "tagline": "వికసిత్ భారత్ 2047",
+    "description": "AI-నడిచే మార్కెట్ ఇంటెలిజెన్స్ ద్వారా 8.6 కోట్ల రైతులను శక్తివంతం చేయడం"
+  },
+  "header": {
+    "appName": "మండి-మిత్రా: వికసిత్ భారత్ కోసం డిజిటల్ జీవనరేఖ",
+    "tagline": "వికసిత్ భారత్ 2047",
+    "farmerName": "హార్దిక్ పటేల్",
+    "currentTime": "ప్రస్తుత సమయం"
+  },
+  "ai": {
+    "recommendation": "AI సిఫార్సు",
+    "profitAmount": "₹24,000",
+    "afterCosts": "రవాణా ఖర్చుల తర్వాత",
+    "confidence": "AI విశ్వాసం",
+    "profitMargin": "లాభ మార్జిన్",
+    "roi": "ROI",
+    "recommendationText": "ప్రస్తుత మార్కెట్ విశ్లేషణ ఆధారంగా, మీ 500 కిలోల లోడ్ కోసం కలూపూర్ మండి ఉత్తమ లాభ అవకాశాన్ని అందిస్తుంది."
+  },
+  "market": {
+    "intelligence": "మార్కెట్ ఇంటెలిజెన్స్",
+    "live": "లైవ్",
+    "alerts": {
+      "priceUp": "కలూపూర్ ధరలు 8% పెరిగాయి",
+      "lowCrowd": "జమాల్‌పూర్‌లో తక్కువ రద్దీ",
+      "rain": "11 గంటలకు వర్షం"
+    },
+    "timeAgo": {
+      "justNow": "ఇప్పుడే",
+      "minsAgo": "{{count}} నిమిషాల క్రితం",
+      "hoursAgo": "{{count}} గంటల క్రితం",
+      "daysAgo": "{{count}} రోజుల క్రితం"
+    }
+  },
+  "mandi": {
+    "comparison": "మండి పోలిక",
+    "distance": "{{distance}} కిమీ",
+    "travelTime": "{{time}} నిమిషాలు",
+    "pricePerKg": "₹{{price}}/కిలో",
+    "aiScore": "AI స్కోర్: {{score}}",
+    "demand": "డిమాండ్",
+    "volume": "వాల్యూమ్: {{volume}} టన్నులు",
+    "waitTime": "వేచి ఉండండి: {{time}} నిమిషాలు",
+    "buyers": "{{count}} కొనుగోలుదారులు",
+    "bestChoice": "ఉత్తమ ఎంపిక",
+    "navigateToBestDeal": "ఉత్తమ డీల్‌కు వెళ్లండి",
+    "names": {
+      "kalupur": "కలూపూర్ మండి",
+      "jamalpur": "జమాల్‌పూర్ మండి",
+      "naroda": "నరోడా మండి"
+    },
+    "demandLevels": {
+      "high": "అధిక",
+      "medium": "మధ్యమ",
+      "low": "తక్కువ"
+    }
+  },
+  "profit": {
+    "calculator": "లాభ కాలిక్యులేటర్",
+    "revenue": "ఆదాయం",
+    "costs": "ఖర్చులు",
+    "fuel": "ఇంధనం",
+    "mandiTax": "మండి పన్ను",
+    "labor": "కార్మికులు",
+    "tolls": "టోల్స్",
+    "waitTime": "వేచి ఉండే సమయం",
+    "netProfit": "నికర లాభం",
+    "breakdown": "ఖర్చుల వివరాలు"
+  },
+  "footer": {
+    "tagline": "8.6 కోట్ల రైతులను శక్తివంతం చేయడం",
+    "technologies": {
+      "awsBedrock": "AWS Bedrock",
+      "realTimeAnalytics": "రియల్-టైమ్ అనలిటిక్స్",
+      "hyperLocalIntelligence": "హైపర్-లోకల్ ఇంటెలిజెన్స్"
+    }
+  },
+  "common": {
+    "loading": "లోడ్ అవుతోంది...",
+    "error": "లోపం",
+    "retry": "మళ్లీ ప్రయత్నించండి",
+    "close": "మూసివేయండి",
+    "save": "సేవ్ చేయండి",
+    "cancel": "రద్దు చేయండి",
+    "confirm": "నిర్ధారించండి",
+    "yes": "అవును",
+    "no": "లేదు",
+    "ok": "సరే",
+    "back": "వెనుకకు",
+    "next": "తదుపరి",
+    "previous": "మునుపటి",
+    "search": "వెతకండి",
+    "filter": "ఫిల్టర్",
+    "sort": "క్రమబద్ధీకరించండి",
+    "refresh": "రిఫ్రెష్ చేయండి"
+  },
+  "theme": {
+    "light": "లైట్ మోడ్",
+    "dark": "డార్క్ మోడ్",
+    "republicDay": "రిపబ్లిక్ డే థీమ్",
+    "changeTheme": "థీమ్ మార్చండి"
+  },
+  "language": {
+    "changeLanguage": "భాష మార్చండి",
+    "english": "English",
+    "hindi": "हिन्दी",
+    "gujarati": "ગુજરાતી",
+    "tamil": "தமிழ்",
+    "telugu": "తెలుగు",
+    "bengali": "বাংলা",
+    "arabic": "العربية",
+    "urdu": "اردو"
+  },
+  "accessibility": {
+    "skipToContent": "ప్రధాన కంటెంట్‌కు వెళ్లండి",
+    "openMenu": "మెనూ తెరవండి",
+    "closeMenu": "మెనూ మూసివేయండి",
+    "toggleTheme": "థీమ్ టోగుల్ చేయండి",
+    "changeLanguage": "భాష మార్చండి"
+  }
+}

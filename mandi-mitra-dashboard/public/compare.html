@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mandi-Mitra · Market Comparison</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    :root {
+      color-scheme: light;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --primary: #FF671F;
+      --secondary: #046A38;
+      --accent: #667eea;
+      --surface: rgba(255, 255, 255, 0.75);
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --muted: #64748b;
+      --border: rgba(255, 255, 255, 0.35);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f0f9ff 0%, #fffaf0 45%, #f0fdf4 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .layout {
+      width: min(1100px, 100%);
+      backdrop-filter: blur(18px);
+      background: var(--card-bg);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 103, 31, 0.18);
+      box-shadow: 0 30px 60px -24px rgba(15, 23, 42, 0.35);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .layout::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 5px;
+      background: linear-gradient(90deg, #FF671F 0%, #FFFFFF 50%, #046A38 100%);
+    }
+
+    .layout::after {
+      content: '';
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: -20px;
+      height: 55px;
+      border-radius: 24px;
+      background: radial-gradient(ellipse at center, rgba(255, 103, 31, 0.15), transparent 65%);
+      pointer-events: none;
+    }
+
+    header.app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 36px 20px;
+      border-bottom: 1px solid rgba(255, 103, 31, 0.15);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #FF671F 0%, #FFFFFF 45%, #046A38 100%);
+      color: white;
+      font-size: 1.4rem;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      color: var(--primary);
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      color: var(--muted);
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 103, 31, 0.12);
+      color: var(--primary);
+      box-shadow: 0 6px 16px rgba(255, 103, 31, 0.18);
+    }
+
+    .nav-link.active {
+      background: linear-gradient(135deg, #FF7A2A 0%, #FF671F 100%);
+      color: #fff;
+      box-shadow: 0 12px 22px rgba(255, 103, 31, 0.25);
+    }
+
+    .nav-link.accent {
+      background: rgba(4, 106, 56, 0.08);
+      color: var(--secondary);
+      border: 1px solid rgba(4, 106, 56, 0.18);
+    }
+
+    .nav-link.accent:hover {
+      background: rgba(4, 106, 56, 0.18);
+      color: var(--secondary);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 103, 31, 0.15);
+      color: var(--primary);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    main {
+      padding: 40px 36px 32px;
+      display: grid;
+      gap: 28px;
+    }
+
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .mandi-heading {
+      margin: 6px 0 4px;
+      font-size: 2rem;
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .mandi-subheading {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .insight-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .insight-card {
+      border-radius: 20px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 103, 31, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      display: grid;
+      gap: 8px;
+    }
+
+    .insight-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    .insight-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .insight-meta {
+      font-size: 0.95rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .table-wrapper {
+      background: var(--surface);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 103, 31, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      overflow: hidden;
+    }
+
+    .table-header {
+      display: grid;
+      grid-template-columns: 180px repeat(5, minmax(120px, 1fr));
+      gap: 12px;
+      padding: 18px 24px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 180px repeat(5, minmax(120px, 1fr));
+      gap: 12px;
+      padding: 20px 24px;
+      font-size: 0.95rem;
+      align-items: center;
+      border-top: 1px solid rgba(255, 103, 31, 0.08);
+      transition: background-color 0.2s ease;
+    }
+
+    .table-row:hover {
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .table-row.best {
+      background: rgba(255, 103, 31, 0.08);
+      box-shadow: inset 0 0 0 1px rgba(255, 103, 31, 0.25);
+    }
+
+    .market-name {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .market-location {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 103, 31, 0.15);
+      color: var(--primary);
+    }
+
+    .cta-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0.65rem 1.25rem;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    footer.app-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 32px;
+      background: rgba(255, 255, 255, 0.85);
+      border-top: 1px solid rgba(255, 103, 31, 0.15);
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: inline-flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #FF7A2A 0%, #FF671F 100%);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(255, 103, 31, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #FF8740 0%, #FF7533 100%);
+      box-shadow: 0 16px 28px rgba(255, 103, 31, 0.35);
+    }
+
+    .btn-secondary {
+      background: rgba(4, 106, 56, 0.1);
+      color: var(--secondary);
+      border-color: rgba(4, 106, 56, 0.2);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(4, 106, 56, 0.18);
+      border-color: rgba(4, 106, 56, 0.35);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(4, 106, 56, 0.18);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(255, 103, 31, 0.35);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 1);
+      border-color: rgba(255, 103, 31, 0.6);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(255, 103, 31, 0.15);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid rgba(255, 103, 31, 0.35);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 900px) {
+      .table-header,
+      .table-row {
+        grid-template-columns: repeat(2, minmax(160px, 1fr));
+        gap: 16px;
+      }
+
+      .table-header span:nth-child(n+3),
+      .table-row span:nth-child(n+3) {
+        border-top: 1px dashed rgba(148, 163, 184, 0.3);
+        padding-top: 12px;
+      }
+
+      .table-header span:nth-child(1),
+      .table-row span:nth-child(1) {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 16px;
+      }
+
+      header.app-header {
+        padding: 24px 20px 16px;
+      }
+
+      main {
+        padding: 28px 20px;
+      }
+
+      footer.app-footer {
+        padding: 16px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-badge">📊</div>
+        <div>
+          <h1>Mandi-Mitra</h1>
+          <span>Market comparison console</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link" href="/">Dashboard</a>
+          <a class="nav-link" href="/navigation.html">Navigate</a>
+          <a class="nav-link active" href="/compare.html" aria-current="page">Compare</a>
+          <a class="nav-link" href="/profile.html">Profile</a>
+          <a class="nav-link accent" href="/auth.html?next=/compare.html">Sign in</a>
+        </nav>
+        <div class="pill" id="market-focus">Live mandi overview</div>
+      </div>
+    </header>
+
+    <main>
+      <div>
+        <p class="meta" id="timestamp"></p>
+        <h2 class="mandi-heading">Compare live mandi opportunities</h2>
+        <p class="mandi-subheading">Updated strategies for Kalupur cluster with fallback options and risk signals.</p>
+      </div>
+
+      <div class="insight-grid" id="insight-grid"></div>
+
+      <div class="table-wrapper">
+        <div class="table-header">
+          <span>market</span>
+          <span>price</span>
+          <span>net profit</span>
+          <span>distance</span>
+          <span>wait time</span>
+          <span>ai confidence</span>
+        </div>
+        <div id="table-body"></div>
+      </div>
+
+      <div class="insight-grid" id="recommendations"></div>
+
+      <div class="cta-wrap">
+        <a class="btn btn-primary" href="/navigation.html?mandi=kalupur" rel="noopener">Open smartest route</a>
+        <a class="btn btn-secondary" href="/navigation.html?mandi=jamalpur" rel="noopener">Check fallback route</a>
+        <a class="btn btn-outline" href="/" id="back-link">← Back to dashboard</a>
+      </div>
+    </main>
+    <footer class="app-footer">
+      <span>© 2026 Mandi-Mitra · Empowering Bharat's farmers</span>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Support</a>
+        <a href="mailto:support@mandi-mitra.in">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const markets = [
+        {
+          id: 'kalupur',
+          name: 'Kalupur Mandi',
+          location: 'Ahmedabad, Gujarat',
+          pricePerKg: 48,
+          netProfit: 24000,
+          distanceKm: 15,
+          waitTime: '20 min',
+          demand: 'High demand surge',
+          aiConfidence: 94,
+          alerts: ['Dock 3 reserved', 'Peak window 10:45 AM - 12:15 PM'],
+          risks: ['Traffic build-up after 12:30 PM']
+        },
+        {
+          id: 'jamalpur',
+          name: 'Jamalpur Mandi',
+          location: 'Ahmedabad, Gujarat',
+          pricePerKg: 46,
+          netProfit: 18000,
+          distanceKm: 18,
+          waitTime: '35 min',
+          demand: 'Stable demand',
+          aiConfidence: 86,
+          alerts: ['Parking bay near Gate 2 free until 1 PM'],
+          risks: ['Rain expected post 3 PM']
+        },
+        {
+          id: 'naroda',
+          name: 'Naroda Market Yard',
+          location: 'Ahmedabad, Gujarat',
+          pricePerKg: 45,
+          netProfit: 16500,
+          distanceKm: 20,
+          waitTime: '25 min (after 3 PM)',
+          demand: 'Evening spike forecast',
+          aiConfidence: 78,
+          alerts: ['Cold storage block B available'],
+          risks: ['Evening congestion risk if arriving after 5 PM']
+        }
+      ];
+
+      const timestamp = new Date().toLocaleString('en-IN', {
+        hour: 'numeric',
+        minute: '2-digit',
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric'
+      });
+      document.getElementById('timestamp').textContent = `Live feed · ${timestamp}`;
+
+      const bestPrice = markets.reduce((prev, current) => current.pricePerKg > prev.pricePerKg ? current : prev, markets[0]);
+      const bestProfit = markets.reduce((prev, current) => current.netProfit > prev.netProfit ? current : prev, markets[0]);
+      const nearest = markets.reduce((prev, current) => current.distanceKm < prev.distanceKm ? current : prev, markets[0]);
+
+      document.getElementById('market-focus').textContent = `${bestPrice.name} leads today`;
+
+      const insightGrid = document.getElementById('insight-grid');
+      const insights = [
+        {
+          label: 'Best selling price',
+          value: `₹${bestPrice.pricePerKg}/kg`,
+          meta: `${bestPrice.name} · ${bestPrice.demand}`
+        },
+        {
+          label: 'Highest net profit',
+          value: `₹${bestProfit.netProfit.toLocaleString('en-IN')}`,
+          meta: `${bestProfit.name}`
+        },
+        {
+          label: 'Fastest to reach',
+          value: `${nearest.distanceKm} km`,
+          meta: `${nearest.name} · ${nearest.waitTime}`
+        }
+      ];
+
+      insights.forEach((insight) => {
+        const card = document.createElement('div');
+        card.className = 'insight-card';
+        card.innerHTML = `
+          <span class="insight-label">${insight.label}</span>
+          <span class="insight-value">${insight.value}</span>
+          <span class="insight-meta">${insight.meta}</span>
+        `;
+        insightGrid.appendChild(card);
+      });
+
+      const body = document.getElementById('table-body');
+      markets.forEach((market) => {
+        const row = document.createElement('div');
+        row.className = 'table-row';
+        if (market.id === bestProfit.id) {
+          row.classList.add('best');
+        }
+
+        row.innerHTML = `
+          <span>
+            <span class="market-name">${market.name}</span><br />
+            <span class="market-location">${market.location}</span>
+          </span>
+          <span>₹${market.pricePerKg}/kg</span>
+          <span>₹${market.netProfit.toLocaleString('en-IN')}</span>
+          <span>${market.distanceKm} km</span>
+          <span>${market.waitTime}</span>
+          <span>${market.aiConfidence}%</span>
+        `;
+        body.appendChild(row);
+      });
+
+      const recommendations = document.getElementById('recommendations');
+      markets.forEach((market) => {
+        const card = document.createElement('div');
+        card.className = 'insight-card';
+
+        const alertTags = market.alerts.map((text) => `<span class="badge">✅ ${text}</span>`).join(' ');
+        const riskTags = market.risks.map((text) => `<span class="badge" style="color:#b91c1c;border-color:rgba(185,28,28,0.2);">⚠️ ${text}</span>`).join(' ');
+
+        card.innerHTML = `
+          <span class="insight-label">${market.name} brief</span>
+          <span class="insight-value" style="font-size:1.2rem; color: var(--secondary);">₹${market.netProfit.toLocaleString('en-IN')} potential</span>
+          <p style="margin: 0; font-size: 0.95rem; color: var(--muted);">${market.demand}</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">${alertTags} ${riskTags}</div>
+          <a class="btn btn-outline" href="/navigation.html?mandi=${market.id}" style="margin-top: 16px; width: fit-content;">Navigate to ${market.name}</a>
+        `;
+
+        recommendations.appendChild(card);
+      });
+
+      const backLink = document.getElementById('back-link');
+      backLink.addEventListener('click', (event) => {
+        if (window.history.length > 1) {
+          event.preventDefault();
+          history.back();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

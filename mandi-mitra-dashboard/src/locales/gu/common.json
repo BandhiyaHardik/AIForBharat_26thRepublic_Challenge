@@ -1,0 +1,123 @@
+{
+  "app": {
+    "name": "મંડી-મિત્ર: વિકસિત ભારત માટે ડિજિટલ જીવનરેખા",
+    "tagline": "વિકસિત ભારત 2047",
+    "description": "AI-સંચાલિત બજાર બુદ્ધિમત્તા દ્વારા 8.6 કરોડ ખેડૂતોને સશક્ત બનાવવું"
+  },
+  "header": {
+    "appName": "મંડી-મિત્ર: વિકસિત ભારત માટે ડિજિટલ જીવનરેખા",
+    "tagline": "વિકસિત ભારત 2047",
+    "farmerName": "હરદીક પટેલ",
+    "currentTime": "વર્તમાન સમય"
+  },
+  "ai": {
+    "recommendation": "AI ભલામણ",
+    "profitAmount": "₹24,000",
+    "afterCosts": "પરિવહન ખર્ચ પછી",
+    "confidence": "AI વિશ્વાસ",
+    "profitMargin": "નફો માર્જિન",
+    "roi": "ROI",
+    "recommendationText": "વર્તમાન બજાર વિશ્લેષણના આધારે, કાલૂપુર મંડી તમારા 500 કિલો ભારા માટે શ્રેષ્ઠ નફાની તક પ્રદાન કરે છે."
+  },
+  "market": {
+    "intelligence": "બજાર બુદ્ધિમત્તા",
+    "live": "લાઇવ",
+    "alerts": {
+      "priceUp": "કાલૂપુરના ભાવ 8% વધ્યા",
+      "lowCrowd": "જમાલપુરમાં ઓછી ભીડ",
+      "rain": "11 વાગ્યે વરસાદ"
+    },
+    "timeAgo": {
+      "justNow": "હમણાં",
+      "minsAgo": "{{count}} મિનિટ પહેલાં",
+      "hoursAgo": "{{count}} કલાક પહેલાં",
+      "daysAgo": "{{count}} દિવસ પહેલાં"
+    }
+  },
+  "mandi": {
+    "comparison": "મંડી સરખામણી",
+    "distance": "{{distance}} કિમી",
+    "travelTime": "{{time}} મિનિટ",
+    "pricePerKg": "₹{{price}}/કિલો",
+    "aiScore": "AI સ્કોર: {{score}}",
+    "demand": "માંગ",
+    "volume": "માત્રા: {{volume}} ટન",
+    "waitTime": "રાહ: {{time}} મિનિટ",
+    "buyers": "{{count}} ખરીદદારો",
+    "bestChoice": "શ્રેષ્ઠ પસંદગી",
+    "navigateToBestDeal": "શ્રેષ્ઠ સોદા પર જાઓ",
+    "names": {
+      "kalupur": "કાલૂપુર મંડી",
+      "jamalpur": "જમાલપુર મંડી",
+      "naroda": "નરોડા મંડી"
+    },
+    "demandLevels": {
+      "high": "ઉચ્ચ",
+      "medium": "મધ્યમ",
+      "low": "ઓછી"
+    }
+  },
+  "profit": {
+    "calculator": "નફો કેલ્ક્યુલેટર",
+    "revenue": "આવક",
+    "costs": "ખર્ચ",
+    "fuel": "ઇંધણ",
+    "mandiTax": "મંડી કર",
+    "labor": "મજૂરી",
+    "tolls": "ટોલ",
+    "waitTime": "રાહનો સમય",
+    "netProfit": "ચોખ્ખો નફો",
+    "breakdown": "ખર્ચની વિગતો"
+  },
+  "footer": {
+    "tagline": "8.6 કરોડ ખેડૂતોને સશક્ત બનાવવું",
+    "technologies": {
+      "awsBedrock": "AWS Bedrock",
+      "realTimeAnalytics": "રિયલ-ટાઇમ એનાલિટિક્સ",
+      "hyperLocalIntelligence": "હાઇપર-લોકલ ઇન્ટેલિજન્સ"
+    }
+  },
+  "common": {
+    "loading": "લોડ થઈ રહ્યું છે...",
+    "error": "ભૂલ",
+    "retry": "ફરી પ્રયાસ કરો",
+    "close": "બંધ કરો",
+    "save": "સાચવો",
+    "cancel": "રદ કરો",
+    "confirm": "પુષ્ટિ કરો",
+    "yes": "હા",
+    "no": "ના",
+    "ok": "બરાબર",
+    "back": "પાછળ",
+    "next": "આગળ",
+    "previous": "પહેલાં",
+    "search": "શોધો",
+    "filter": "ફિલ્ટર",
+    "sort": "ક્રમમાં ગોઠવો",
+    "refresh": "રિફ્રેશ કરો"
+  },
+  "theme": {
+    "light": "લાઇટ મોડ",
+    "dark": "ડાર્ક મોડ",
+    "republicDay": "ગણતંત્ર દિવસ થીમ",
+    "changeTheme": "થીમ બદલો"
+  },
+  "language": {
+    "changeLanguage": "ભાષા બદલો",
+    "english": "English",
+    "hindi": "हिन्दी",
+    "gujarati": "ગુજરાતી",
+    "tamil": "தமிழ்",
+    "telugu": "తెలుగు",
+    "bengali": "বাংলা",
+    "arabic": "العربية",
+    "urdu": "اردو"
+  },
+  "accessibility": {
+    "skipToContent": "મુખ્ય સામગ્રી પર જાઓ",
+    "openMenu": "મેનૂ ખોલો",
+    "closeMenu": "મેનૂ બંધ કરો",
+    "toggleTheme": "થીમ ટોગલ કરો",
+    "changeLanguage": "ભાષા બદલો"
+  }
+}

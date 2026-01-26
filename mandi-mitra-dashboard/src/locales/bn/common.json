@@ -1,0 +1,123 @@
+{
+  "app": {
+    "name": "মন্ডি-মিত্র: বিকশিত ভারতের জন্য ডিজিটাল জীবনরেখা",
+    "tagline": "বিকশিত ভারত ২০৪৭",
+    "description": "AI-চালিত বাজার বুদ্ধিমত্তার মাধ্যমে ৮.৬ কোটি কৃষককে ক্ষমতায়ন"
+  },
+  "header": {
+    "appName": "মন্ডি-মিত্র: বিকশিত ভারতের জন্য ডিজিটাল জীবনরেখা",
+    "tagline": "বিকশিত ভারত ২০৪৭",
+    "farmerName": "হার্দিক পটেল",
+    "currentTime": "বর্তমান সময়"
+  },
+  "ai": {
+    "recommendation": "AI সুপারিশ",
+    "profitAmount": "₹২৪,০০০",
+    "afterCosts": "পরিবহন খরচের পর",
+    "confidence": "AI আস্থা",
+    "profitMargin": "লাভের মার্জিন",
+    "roi": "ROI",
+    "recommendationText": "বর্তমান বাজার বিশ্লেষণের ভিত্তিতে, আপনার ৫০০ কেজি লোডের জন্য কালুপুর মন্ডি সেরা লাভের সুযোগ প্রদান করে।"
+  },
+  "market": {
+    "intelligence": "বাজার বুদ্ধিমত্তা",
+    "live": "লাইভ",
+    "alerts": {
+      "priceUp": "কালুপুরের দাম ৮% বেড়েছে",
+      "lowCrowd": "জামালপুরে কম ভিড়",
+      "rain": "১১টায় বৃষ্টি"
+    },
+    "timeAgo": {
+      "justNow": "এখনই",
+      "minsAgo": "{{count}} মিনিট আগে",
+      "hoursAgo": "{{count}} ঘন্টা আগে",
+      "daysAgo": "{{count}} দিন আগে"
+    }
+  },
+  "mandi": {
+    "comparison": "মন্ডি তুলনা",
+    "distance": "{{distance}} কিমি",
+    "travelTime": "{{time}} মিনিট",
+    "pricePerKg": "₹{{price}}/কেজি",
+    "aiScore": "AI স্কোর: {{score}}",
+    "demand": "চাহিদা",
+    "volume": "পরিমাণ: {{volume}} টন",
+    "waitTime": "অপেক্ষা: {{time}} মিনিট",
+    "buyers": "{{count}} ক্রেতা",
+    "bestChoice": "সেরা পছন্দ",
+    "navigateToBestDeal": "সেরা চুক্তিতে যান",
+    "names": {
+      "kalupur": "কালুপুর মন্ডি",
+      "jamalpur": "জামালপুর মন্ডি",
+      "naroda": "নরোদা মন্ডি"
+    },
+    "demandLevels": {
+      "high": "উচ্চ",
+      "medium": "মধ্যম",
+      "low": "কম"
+    }
+  },
+  "profit": {
+    "calculator": "লাভ ক্যালকুলেটর",
+    "revenue": "আয়",
+    "costs": "খরচ",
+    "fuel": "জ্বালানি",
+    "mandiTax": "মন্ডি কর",
+    "labor": "শ্রম",
+    "tolls": "টোল",
+    "waitTime": "অপেক্ষার সময়",
+    "netProfit": "নিট লাভ",
+    "breakdown": "খরচের বিবরণ"
+  },
+  "footer": {
+    "tagline": "৮.৬ কোটি কৃষককে ক্ষমতায়ন",
+    "technologies": {
+      "awsBedrock": "AWS Bedrock",
+      "realTimeAnalytics": "রিয়েল-টাইম অ্যানালিটিক্স",
+      "hyperLocalIntelligence": "হাইপার-লোকাল ইন্টেলিজেন্স"
+    }
+  },
+  "common": {
+    "loading": "লোড হচ্ছে...",
+    "error": "ত্রুটি",
+    "retry": "আবার চেষ্টা করুন",
+    "close": "বন্ধ করুন",
+    "save": "সংরক্ষণ করুন",
+    "cancel": "বাতিল করুন",
+    "confirm": "নিশ্চিত করুন",
+    "yes": "হ্যাঁ",
+    "no": "না",
+    "ok": "ঠিক আছে",
+    "back": "পিছনে",
+    "next": "পরবর্তী",
+    "previous": "পূর্ববর্তী",
+    "search": "অনুসন্ধান",
+    "filter": "ফিল্টার",
+    "sort": "সাজান",
+    "refresh": "রিফ্রেশ করুন"
+  },
+  "theme": {
+    "light": "লাইট মোড",
+    "dark": "ডার্ক মোড",
+    "republicDay": "প্রজাতন্ত্র দিবস থিম",
+    "changeTheme": "থিম পরিবর্তন করুন"
+  },
+  "language": {
+    "changeLanguage": "ভাষা পরিবর্তন করুন",
+    "english": "English",
+    "hindi": "हिन्दी",
+    "gujarati": "ગુજરાતી",
+    "tamil": "தமிழ்",
+    "telugu": "తెలుగు",
+    "bengali": "বাংলা",
+    "arabic": "العربية",
+    "urdu": "اردو"
+  },
+  "accessibility": {
+    "skipToContent": "মূল বিষয়বস্তুতে যান",
+    "openMenu": "মেনু খুলুন",
+    "closeMenu": "মেনু বন্ধ করুন",
+    "toggleTheme": "থিম টগল করুন",
+    "changeLanguage": "ভাষা পরিবর্তন করুন"
+  }
+}

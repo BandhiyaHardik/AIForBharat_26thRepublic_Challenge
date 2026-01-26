@@ -1,0 +1,123 @@
+{
+  "app": {
+    "name": "Mandi-Mitra: Digital Lifeline for Viksit Bharat",
+    "tagline": "Viksit Bharat 2047",
+    "description": "Empowering 86 million farmers through AI-driven market intelligence"
+  },
+  "header": {
+    "appName": "Mandi-Mitra: Digital Lifeline for Viksit Bharat",
+    "tagline": "Viksit Bharat 2047",
+    "farmerName": "Hardik Patel",
+    "currentTime": "Current Time"
+  },
+  "ai": {
+    "recommendation": "AI Recommendation",
+    "profitAmount": "₹24,000",
+    "afterCosts": "after transport costs",
+    "confidence": "AI Confidence",
+    "profitMargin": "Profit Margin",
+    "roi": "ROI",
+    "recommendationText": "Based on current market analysis, Kalupur Mandi offers the best profit opportunity for your 500kg load."
+  },
+  "market": {
+    "intelligence": "Market Intelligence",
+    "live": "LIVE",
+    "alerts": {
+      "priceUp": "Kalupur prices up 8%",
+      "lowCrowd": "Low crowd at Jamalpur",
+      "rain": "Rain at 11 AM"
+    },
+    "timeAgo": {
+      "justNow": "Just now",
+      "minsAgo": "{{count}} mins ago",
+      "hoursAgo": "{{count}} hours ago",
+      "daysAgo": "{{count}} days ago"
+    }
+  },
+  "mandi": {
+    "comparison": "Mandi Comparison",
+    "distance": "{{distance}} km",
+    "travelTime": "{{time}} mins",
+    "pricePerKg": "₹{{price}}/kg",
+    "aiScore": "AI Score: {{score}}",
+    "demand": "Demand",
+    "volume": "Volume: {{volume}} tons",
+    "waitTime": "Wait: {{time}} mins",
+    "buyers": "{{count}} buyers",
+    "bestChoice": "Best Choice",
+    "navigateToBestDeal": "Navigate to Best Deal",
+    "names": {
+      "kalupur": "Kalupur Mandi",
+      "jamalpur": "Jamalpur Mandi",
+      "naroda": "Naroda Mandi"
+    },
+    "demandLevels": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    }
+  },
+  "profit": {
+    "calculator": "Profit Calculator",
+    "revenue": "Revenue",
+    "costs": "Costs",
+    "fuel": "Fuel",
+    "mandiTax": "Mandi Tax",
+    "labor": "Labor",
+    "tolls": "Tolls",
+    "waitTime": "Wait Time",
+    "netProfit": "Net Profit",
+    "breakdown": "Cost Breakdown"
+  },
+  "footer": {
+    "tagline": "Empowering 86 million farmers",
+    "technologies": {
+      "awsBedrock": "AWS Bedrock",
+      "realTimeAnalytics": "Real-time Analytics",
+      "hyperLocalIntelligence": "Hyper-local Intelligence"
+    }
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "retry": "Retry",
+    "close": "Close",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "ok": "OK",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "refresh": "Refresh"
+  },
+  "theme": {
+    "light": "Light Mode",
+    "dark": "Dark Mode",
+    "republicDay": "Republic Day Theme",
+    "changeTheme": "Change Theme"
+  },
+  "language": {
+    "changeLanguage": "Change Language",
+    "english": "English",
+    "hindi": "हिन्दी",
+    "gujarati": "ગુજરાતી",
+    "tamil": "தமிழ்",
+    "telugu": "తెలుగు",
+    "bengali": "বাংলা",
+    "arabic": "العربية",
+    "urdu": "اردو"
+  },
+  "accessibility": {
+    "skipToContent": "Skip to main content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "toggleTheme": "Toggle theme",
+    "changeLanguage": "Change language"
+  }
+}

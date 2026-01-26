@@ -1,0 +1,123 @@
+{
+  "app": {
+    "name": "मंडी-मित्र: विकसित भारत के लिए डिजिटल जीवनरेखा",
+    "tagline": "विकसित भारत 2047",
+    "description": "AI-संचालित बाजार बुद्धिमत्ता के माध्यम से 8.6 करोड़ किसानों को सशक्त बनाना"
+  },
+  "header": {
+    "appName": "मंडी-मित्र: विकसित भारत के लिए डिजिटल जीवनरेखा",
+    "tagline": "विकसित भारत 2047",
+    "farmerName": "हार्दिक पटेल",
+    "currentTime": "वर्तमान समय"
+  },
+  "ai": {
+    "recommendation": "AI सिफारिश",
+    "profitAmount": "₹24,000",
+    "afterCosts": "परिवहन लागत के बाद",
+    "confidence": "AI विश्वास",
+    "profitMargin": "लाभ मार्जिन",
+    "roi": "ROI",
+    "recommendationText": "वर्तमान बाजार विश्लेषण के आधार पर, कालूपुर मंडी आपके 500 किलो भार के लिए सबसे अच्छा लाभ अवसर प्रदान करती है।"
+  },
+  "market": {
+    "intelligence": "बाजार बुद्धिमत्ता",
+    "live": "लाइव",
+    "alerts": {
+      "priceUp": "कालूपुर की कीमतें 8% बढ़ीं",
+      "lowCrowd": "जमालपुर में कम भीड़",
+      "rain": "11 बजे बारिश"
+    },
+    "timeAgo": {
+      "justNow": "अभी",
+      "minsAgo": "{{count}} मिनट पहले",
+      "hoursAgo": "{{count}} घंटे पहले",
+      "daysAgo": "{{count}} दिन पहले"
+    }
+  },
+  "mandi": {
+    "comparison": "मंडी तुलना",
+    "distance": "{{distance}} किमी",
+    "travelTime": "{{time}} मिनट",
+    "pricePerKg": "₹{{price}}/किलो",
+    "aiScore": "AI स्कोर: {{score}}",
+    "demand": "मांग",
+    "volume": "मात्रा: {{volume}} टन",
+    "waitTime": "प्रतीक्षा: {{time}} मिनट",
+    "buyers": "{{count}} खरीदार",
+    "bestChoice": "सर्वोत्तम विकल्प",
+    "navigateToBestDeal": "सर्वोत्तम सौदे पर जाएं",
+    "names": {
+      "kalupur": "कालूपुर मंडी",
+      "jamalpur": "जमालपुर मंडी",
+      "naroda": "नरोदा मंडी"
+    },
+    "demandLevels": {
+      "high": "उच्च",
+      "medium": "मध्यम",
+      "low": "कम"
+    }
+  },
+  "profit": {
+    "calculator": "लाभ कैलकुलेटर",
+    "revenue": "आय",
+    "costs": "लागत",
+    "fuel": "ईंधन",
+    "mandiTax": "मंडी कर",
+    "labor": "श्रम",
+    "tolls": "टोल",
+    "waitTime": "प्रतीक्षा समय",
+    "netProfit": "शुद्ध लाभ",
+    "breakdown": "लागत विवरण"
+  },
+  "footer": {
+    "tagline": "8.6 करोड़ किसानों को सशक्त बनाना",
+    "technologies": {
+      "awsBedrock": "AWS Bedrock",
+      "realTimeAnalytics": "रियल-टाइम एनालिटिक्स",
+      "hyperLocalIntelligence": "हाइपर-लोकल इंटेलिजेंस"
+    }
+  },
+  "common": {
+    "loading": "लोड हो रहा है...",
+    "error": "त्रुटि",
+    "retry": "पुनः प्रयास करें",
+    "close": "बंद करें",
+    "save": "सहेजें",
+    "cancel": "रद्द करें",
+    "confirm": "पुष्टि करें",
+    "yes": "हाँ",
+    "no": "नहीं",
+    "ok": "ठीक है",
+    "back": "वापस",
+    "next": "अगला",
+    "previous": "पिछला",
+    "search": "खोजें",
+    "filter": "फ़िल्टर",
+    "sort": "क्रमबद्ध करें",
+    "refresh": "रीफ्रेश करें"
+  },
+  "theme": {
+    "light": "लाइट मोड",
+    "dark": "डार्क मोड",
+    "republicDay": "गणतंत्र दिवस थीम",
+    "changeTheme": "थीम बदलें"
+  },
+  "language": {
+    "changeLanguage": "भाषा बदलें",
+    "english": "English",
+    "hindi": "हिन्दी",
+    "gujarati": "ગુજરાતી",
+    "tamil": "தமிழ்",
+    "telugu": "తెలుగు",
+    "bengali": "বাংলা",
+    "arabic": "العربية",
+    "urdu": "اردو"
+  },
+  "accessibility": {
+    "skipToContent": "मुख्य सामग्री पर जाएं",
+    "openMenu": "मेनू खोलें",
+    "closeMenu": "मेनू बंद करें",
+    "toggleTheme": "थीम टॉगल करें",
+    "changeLanguage": "भाषा बदलें"
+  }
+}

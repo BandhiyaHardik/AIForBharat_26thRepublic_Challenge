@@ -1,0 +1,123 @@
+{
+  "app": {
+    "name": "மண்டி-மித்ரா: விகசித் பாரத்திற்கான டிஜிட்டல் உயிர்நாடி",
+    "tagline": "விகசித் பாரத் 2047",
+    "description": "AI-இயக்கப்படும் சந்தை நுண்ணறிவு மூலம் 8.6 கோடி விவசாயிகளை வலுப்படுத்துதல்"
+  },
+  "header": {
+    "appName": "மண்டி-மித்ரா: விகசித் பாரத்திற்கான டிஜிட்டல் உயிர்நாடி",
+    "tagline": "விகசித் பாரத் 2047",
+    "farmerName": "ஹர்திக் பட்டேல்",
+    "currentTime": "தற்போதைய நேரம்"
+  },
+  "ai": {
+    "recommendation": "AI பரிந்துரை",
+    "profitAmount": "₹24,000",
+    "afterCosts": "போக்குவரத்து செலவுக்குப் பிறகு",
+    "confidence": "AI நம்பிக்கை",
+    "profitMargin": "லாப வரம்பு",
+    "roi": "ROI",
+    "recommendationText": "தற்போதைய சந்தை பகுப்பாய்வின் அடிப்படையில், உங்கள் 500 கிலோ சுமைக்கு கலூபூர் மண்டி சிறந்த லாப வாய்ப்பை வழங்குகிறது."
+  },
+  "market": {
+    "intelligence": "சந்தை நுண்ணறிவு",
+    "live": "நேரடி",
+    "alerts": {
+      "priceUp": "கலூபூர் விலைகள் 8% உயர்ந்தன",
+      "lowCrowd": "ஜமால்பூரில் குறைந்த கூட்டம்",
+      "rain": "11 மணிக்கு மழை"
+    },
+    "timeAgo": {
+      "justNow": "இப்போது",
+      "minsAgo": "{{count}} நிமிடங்களுக்கு முன்",
+      "hoursAgo": "{{count}} மணி நேரத்திற்கு முன்",
+      "daysAgo": "{{count}} நாட்களுக்கு முன்"
+    }
+  },
+  "mandi": {
+    "comparison": "மண்டி ஒப்பீடு",
+    "distance": "{{distance}} கிமீ",
+    "travelTime": "{{time}} நிமிடங்கள்",
+    "pricePerKg": "₹{{price}}/கிலோ",
+    "aiScore": "AI மதிப்பெண்: {{score}}",
+    "demand": "தேவை",
+    "volume": "அளவு: {{volume}} டன்",
+    "waitTime": "காத்திருப்பு: {{time}} நிமிடங்கள்",
+    "buyers": "{{count}} வாங்குபவர்கள்",
+    "bestChoice": "சிறந்த தேர்வு",
+    "navigateToBestDeal": "சிறந்த ஒப்பந்தத்திற்கு செல்லுங்கள்",
+    "names": {
+      "kalupur": "கலூபூர் மண்டி",
+      "jamalpur": "ஜமால்பூர் மண்டி",
+      "naroda": "நரோடா மண்டி"
+    },
+    "demandLevels": {
+      "high": "அதிக",
+      "medium": "நடுத்தர",
+      "low": "குறைந்த"
+    }
+  },
+  "profit": {
+    "calculator": "லாப கணிப்பான்",
+    "revenue": "வருமானம்",
+    "costs": "செலவுகள்",
+    "fuel": "எரிபொருள்",
+    "mandiTax": "மண்டி வரி",
+    "labor": "தொழிலாளர்",
+    "tolls": "சுங்கம்",
+    "waitTime": "காத்திருப்பு நேரம்",
+    "netProfit": "நிகர லாபம்",
+    "breakdown": "செலவு விவரம்"
+  },
+  "footer": {
+    "tagline": "8.6 கோடி விவசாயிகளை வலுப்படுத்துதல்",
+    "technologies": {
+      "awsBedrock": "AWS Bedrock",
+      "realTimeAnalytics": "நிகழ்நேர பகுப்பாய்வு",
+      "hyperLocalIntelligence": "ஹைப்பர்-லோக்கல் இன்டெலிஜென்ஸ்"
+    }
+  },
+  "common": {
+    "loading": "ஏற்றுகிறது...",
+    "error": "பிழை",
+    "retry": "மீண்டும் முயற்சிக்கவும்",
+    "close": "மூடு",
+    "save": "சேமி",
+    "cancel": "ரத்து செய்",
+    "confirm": "உறுதிப்படுத்து",
+    "yes": "ஆம்",
+    "no": "இல்லை",
+    "ok": "சரி",
+    "back": "பின்",
+    "next": "அடுத்து",
+    "previous": "முந்தைய",
+    "search": "தேடு",
+    "filter": "வடிகட்டி",
+    "sort": "வரிசைப்படுத்து",
+    "refresh": "புதுப்பி"
+  },
+  "theme": {
+    "light": "ஒளி பயன்முறை",
+    "dark": "இருள் பயன்முறை",
+    "republicDay": "குடியரசு தின தீம்",
+    "changeTheme": "தீம் மாற்று"
+  },
+  "language": {
+    "changeLanguage": "மொழி மாற்று",
+    "english": "English",
+    "hindi": "हिन्दी",
+    "gujarati": "ગુજરાતી",
+    "tamil": "தமிழ்",
+    "telugu": "తెలుగు",
+    "bengali": "বাংলা",
+    "arabic": "العربية",
+    "urdu": "اردو"
+  },
+  "accessibility": {
+    "skipToContent": "முக்கிய உள்ளடக்கத்திற்கு செல்",
+    "openMenu": "மெனுவைத் திற",
+    "closeMenu": "மெனுவை மூடு",
+    "toggleTheme": "தீம் மாற்று",
+    "changeLanguage": "மொழி மாற்று"
+  }
+}

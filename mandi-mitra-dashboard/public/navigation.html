@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mandi-Mitra · Navigation Planner</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    :root {
+      color-scheme: light;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --primary: #FF671F;
+      --secondary: #046A38;
+      --accent: #667eea;
+      --surface: rgba(255, 255, 255, 0.75);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --text: #1f2937;
+      --muted: #64748b;
+      --border: rgba(255, 255, 255, 0.35);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f0f9ff 0%, #fffaf0 45%, #f0fdf4 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .layout {
+      width: min(1080px, 100%);
+      backdrop-filter: blur(18px);
+      background: var(--card-bg);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 103, 31, 0.18);
+      box-shadow: 0 30px 60px -24px rgba(15, 23, 42, 0.35);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .layout::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 5px;
+      background: linear-gradient(90deg, #FF671F 0%, #FFFFFF 50%, #046A38 100%);
+    }
+
+    .layout::after {
+      content: '';
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: -20px;
+      height: 55px;
+      border-radius: 24px;
+      background: radial-gradient(ellipse at center, rgba(255, 103, 31, 0.15), transparent 65%);
+      pointer-events: none;
+    }
+
+    header.app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 36px 20px;
+      border-bottom: 1px solid rgba(255, 103, 31, 0.15);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #FF671F 0%, #FFFFFF 45%, #046A38 100%);
+      color: white;
+      font-size: 1.5rem;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      color: var(--primary);
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      color: var(--muted);
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 103, 31, 0.12);
+      color: var(--primary);
+      box-shadow: 0 6px 16px rgba(255, 103, 31, 0.18);
+    }
+
+    .nav-link.active {
+      background: linear-gradient(135deg, #FF7A2A 0%, #FF671F 100%);
+      color: #fff;
+      box-shadow: 0 12px 22px rgba(255, 103, 31, 0.25);
+    }
+
+    .nav-link.accent {
+      background: rgba(4, 106, 56, 0.08);
+      color: var(--secondary);
+      border: 1px solid rgba(4, 106, 56, 0.18);
+    }
+
+    .nav-link.accent:hover {
+      background: rgba(4, 106, 56, 0.18);
+      color: var(--secondary);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 103, 31, 0.15);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    main {
+      width: min(960px, 100%);
+      margin: 0 auto;
+      padding: 40px 36px 32px;
+      display: grid;
+      gap: 24px;
+    }
+
+    p {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .panel {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid rgba(255, 103, 31, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .panel strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    ul {
+      padding-left: 18px;
+      margin: 0;
+    }
+
+    .cta-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer.app-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 32px;
+      background: rgba(255, 255, 255, 0.85);
+      border-top: 1px solid rgba(255, 103, 31, 0.15);
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: inline-flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0.65rem 1.25rem;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #FF7A2A 0%, #FF671F 100%);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(255, 103, 31, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #FF8740 0%, #FF7533 100%);
+      box-shadow: 0 16px 28px rgba(255, 103, 31, 0.35);
+    }
+
+    .btn-secondary {
+      background: rgba(4, 106, 56, 0.1);
+      color: var(--secondary);
+      border-color: rgba(4, 106, 56, 0.2);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(4, 106, 56, 0.18);
+      border-color: rgba(4, 106, 56, 0.35);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(4, 106, 56, 0.18);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(255, 103, 31, 0.35);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 1);
+      border-color: rgba(255, 103, 31, 0.6);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(255, 103, 31, 0.15);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid rgba(255, 103, 31, 0.35);
+      outline-offset: 2px;
+    }
+
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .mandi-heading {
+      margin: 6px 0 4px;
+      font-size: 2rem;
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .mandi-subheading {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 16px;
+      }
+
+      header.app-header {
+        padding: 24px 20px 16px;
+      }
+
+      main {
+        padding: 28px 20px;
+      }
+
+      footer.app-footer {
+        padding: 16px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-badge">🚛</div>
+        <div>
+          <h1>Mandi-Mitra</h1>
+          <span>Smart navigation console</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link" href="/">Dashboard</a>
+          <a class="nav-link active" href="/navigation.html" aria-current="page">Navigate</a>
+          <a class="nav-link" href="/compare.html">Compare</a>
+          <a class="nav-link" href="/profile.html">Profile</a>
+          <a class="nav-link accent" href="/auth.html?next=/navigation.html">Sign in</a>
+        </nav>
+        <div class="pill" id="mandi-pill">Best mandi today</div>
+      </div>
+    </header>
+
+    <main>
+      <div>
+        <p class="meta" id="timestamp"></p>
+        <h2 class="mandi-heading" id="mandi-name">Loading mandi...</h2>
+        <p class="mandi-subheading" id="mandi-location">Fetching live updates...</p>
+      </div>
+
+      <div class="pill-row" id="status-tags"></div>
+
+      <div class="grid two">
+        <div class="panel">
+          <strong>Travel plan</strong>
+          <p id="travel-summary"></p>
+          <ul id="travel-points"></ul>
+        </div>
+        <div class="panel">
+          <strong>On arrival checklist</strong>
+          <ul id="arrival-list"></ul>
+        </div>
+      </div>
+
+      <div class="panel">
+        <strong>Smart alternatives</strong>
+        <p id="alternatives"></p>
+      </div>
+
+      <div class="cta-wrap">
+        <a class="btn btn-primary" id="launch-maps" href="#" target="_blank" rel="noopener">Open GPS navigation</a>
+        <a class="btn btn-secondary" id="call-coordinator" href="#" target="_blank" rel="noopener">Call market coordinator</a>
+        <a class="btn btn-outline" href="/" id="back-link">← Back to dashboard</a>
+      </div>
+    </main>
+    <footer class="app-footer">
+      <span>© 2026 Mandi-Mitra · Empowering Bharat's farmers</span>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Support</a>
+        <a href="mailto:support@mandi-mitra.in">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const data = {
+        kalupur: {
+          name: 'Kalupur Mandi',
+          location: 'Ahmedabad, Gujarat',
+          status: ['Best price today', 'Traffic: Clear in next 45 min', 'Dock 3 reserved'],
+          travel: {
+            summary: 'Depart within the next 25 minutes to reach Kalupur Mandi before the lunch rush.',
+            points: [
+              'Route: NH 64 via Ellis Bridge (24 minutes, 15 km)',
+              'Toll: ₹80 (FASTag compatible)',
+              'Fuel required: 6.5 litres for round trip'
+            ],
+            mapsQuery: 'Kalupur Market, Ahmedabad',
+            coordinator: 'tel:+918880011223'
+          },
+          arrival: [
+            'Keep digital produce certificate ready',
+            'Dock 3 allocated to vehicle GJ-18-X-4421',
+            'Market agent: Meena Patel (stall C-12)'
+          ],
+          alternatives: 'Jamalpur Mandi (₹46/kg, wait time 35 min) and Naroda Market Yard (₹45/kg, high demand post 4 PM).'
+        },
+        jamalpur: {
+          name: 'Jamalpur Mandi',
+          location: 'Ahmedabad, Gujarat',
+          status: ['Fallback option', 'Demand rising', 'Check rain alert'],
+          travel: {
+            summary: 'Jamalpur is the safety net today. Leave in the next 40 minutes to secure a slot.',
+            points: [
+              'Route: Ashram Road → Riverfront (32 minutes, 18 km)',
+              'Parking bay available near Gate 2',
+              'Rain expected after 3 PM, carry tarpaulin cover'
+            ],
+            mapsQuery: 'Jamalpur Market Yard, Ahmedabad',
+            coordinator: 'tel:+919712233889'
+          },
+          arrival: [
+            'Confirm unloading bay on arrival',
+            'Check digital weighing scale calibration slip',
+            'Mandi supervisor: Rajesh Shah (desk A-4)'
+          ],
+          alternatives: 'Kalupur (₹48/kg, best price) or Naroda Market (₹45/kg with evening bonus).'
+        },
+        naroda: {
+          name: 'Naroda Market Yard',
+          location: 'Ahmedabad, Gujarat',
+          status: ['Evening surge expected', 'Traffic moderate', 'Storage available'],
+          travel: {
+            summary: 'Ideal for a second trip. Start at 3:30 PM to catch the evening high-demand window.',
+            points: [
+              'Route: Sardar Patel Ring Road (28 minutes, 20 km)',
+              'No tolls en route',
+              'Recommend partial load for quick turnaround'
+            ],
+            mapsQuery: 'Naroda Market Yard, Ahmedabad',
+            coordinator: 'tel:+918320045678'
+          },
+          arrival: [
+            'Register at Gate 1 for evening slot',
+            'Cold storage block B available for ₹200/hr',
+            'Market agent: Sufiyan Khan (stall G-7)'
+          ],
+          alternatives: 'Kalupur (best price but crowded) or Jamalpur (lower price, minimal wait).'
+        }
+      };
+
+  const params = new URLSearchParams(window.location.search);
+  const queryKey = params.get('mandi');
+  const safeKey = queryKey && data[queryKey] ? queryKey : 'kalupur';
+  const mandiKey = safeKey;
+      const mandi = data[mandiKey];
+
+      document.getElementById('mandi-name').textContent = mandi.name;
+      document.getElementById('mandi-location').textContent = mandi.location;
+      document.getElementById('travel-summary').textContent = mandi.travel.summary;
+      document.getElementById('alternatives').textContent = mandi.alternatives;
+  document.getElementById('mandi-pill').textContent = `${mandi.name} focus`;
+
+      const timestamp = new Date().toLocaleString('en-IN', { hour: 'numeric', minute: '2-digit', weekday: 'short', month: 'short', day: 'numeric' });
+      document.getElementById('timestamp').textContent = `Plan generated ${timestamp}`;
+
+      const statusRow = document.getElementById('status-tags');
+      mandi.status.forEach((item) => {
+        const span = document.createElement('span');
+        span.className = 'pill';
+        span.textContent = item;
+        statusRow.appendChild(span);
+      });
+
+      const travelList = document.getElementById('travel-points');
+      mandi.travel.points.forEach((point) => {
+        const li = document.createElement('li');
+        li.textContent = point;
+        travelList.appendChild(li);
+      });
+
+      const arrivalList = document.getElementById('arrival-list');
+      mandi.arrival.forEach((point) => {
+        const li = document.createElement('li');
+        li.textContent = point;
+        arrivalList.appendChild(li);
+      });
+
+      const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mandi.travel.mapsQuery)}`;
+      const callUrl = mandi.travel.coordinator;
+
+      const mapsLink = document.getElementById('launch-maps');
+      mapsLink.href = mapsUrl;
+      mapsLink.textContent = `Open ${mandi.name} in Maps`;
+
+      const callLink = document.getElementById('call-coordinator');
+      callLink.href = callUrl;
+      callLink.textContent = 'Call market coordinator';
+
+      const backLink = document.getElementById('back-link');
+      backLink.href = '/';
+      backLink.addEventListener('click', (event) => {
+        if (window.history.length > 1) {
+          event.preventDefault();
+          history.back();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+{
+  "app": {
+    "name": "مندي-ميترا: الشريان الرقمي لفيكاسيت بهارات",
+    "tagline": "فيكاسيت بهارات 2047",
+    "description": "تمكين 86 مليون مزارع من خلال ذكاء السوق المدعوم بالذكاء الاصطناعي"
+  },
+  "header": {
+    "appName": "مندي-ميترا: الشريان الرقمي لفيكاسيت بهارات",
+    "tagline": "فيكاسيت بهارات 2047",
+    "farmerName": "هارديك باتيل",
+    "currentTime": "الوقت الحالي"
+  },
+  "ai": {
+    "recommendation": "توصية الذكاء الاصطناعي",
+    "profitAmount": "₹24,000",
+    "afterCosts": "بعد تكاليف النقل",
+    "confidence": "ثقة الذكاء الاصطناعي",
+    "profitMargin": "هامش الربح",
+    "roi": "العائد على الاستثمار",
+    "recommendationText": "بناءً على تحليل السوق الحالي، يوفر مندي كالوبور أفضل فرصة ربح لحمولتك البالغة 500 كيلوغرام."
+  },
+  "market": {
+    "intelligence": "ذكاء السوق",
+    "live": "مباشر",
+    "alerts": {
+      "priceUp": "ارتفعت أسعار كالوبور بنسبة 8%",
+      "lowCrowd": "ازدحام قليل في جمال بور",
+      "rain": "مطر في الساعة 11"
+    },
+    "timeAgo": {
+      "justNow": "الآن",
+      "minsAgo": "منذ {{count}} دقيقة",
+      "hoursAgo": "منذ {{count}} ساعة",
+      "daysAgo": "منذ {{count}} يوم"
+    }
+  },
+  "mandi": {
+    "comparison": "مقارنة المندي",
+    "distance": "{{distance}} كم",
+    "travelTime": "{{time}} دقيقة",
+    "pricePerKg": "₹{{price}}/كيلو",
+    "aiScore": "نقاط الذكاء الاصطناعي: {{score}}",
+    "demand": "الطلب",
+    "volume": "الحجم: {{volume}} طن",
+    "waitTime": "الانتظار: {{time}} دقيقة",
+    "buyers": "{{count}} مشتري",
+    "bestChoice": "أفضل خيار",
+    "navigateToBestDeal": "انتقل إلى أفضل صفقة",
+    "names": {
+      "kalupur": "مندي كالوبور",
+      "jamalpur": "مندي جمال بور",
+      "naroda": "مندي نارودا"
+    },
+    "demandLevels": {
+      "high": "عالي",
+      "medium": "متوسط",
+      "low": "منخفض"
+    }
+  },
+  "profit": {
+    "calculator": "حاسبة الربح",
+    "revenue": "الإيرادات",
+    "costs": "التكاليف",
+    "fuel": "الوقود",
+    "mandiTax": "ضريبة المندي",
+    "labor": "العمالة",
+    "tolls": "الرسوم",
+    "waitTime": "وقت الانتظار",
+    "netProfit": "صافي الربح",
+    "breakdown": "تفصيل التكاليف"
+  },
+  "footer": {
+    "tagline": "تمكين 86 مليون مزارع",
+    "technologies": {
+      "awsBedrock": "AWS Bedrock",
+      "realTimeAnalytics": "التحليلات في الوقت الفعلي",
+      "hyperLocalIntelligence": "الذكاء المحلي الفائق"
+    }
+  },
+  "common": {
+    "loading": "جاري التحميل...",
+    "error": "خطأ",
+    "retry": "إعادة المحاولة",
+    "close": "إغلاق",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "yes": "نعم",
+    "no": "لا",
+    "ok": "موافق",
+    "back": "رجوع",
+    "next": "التالي",
+    "previous": "السابق",
+    "search": "بحث",
+    "filter": "تصفية",
+    "sort": "ترتيب",
+    "refresh": "تحديث"
+  },
+  "theme": {
+    "light": "الوضع الفاتح",
+    "dark": "الوضع المظلم",
+    "republicDay": "موضوع يوم الجمهورية",
+    "changeTheme": "تغيير الموضوع"
+  },
+  "language": {
+    "changeLanguage": "تغيير اللغة",
+    "english": "English",
+    "hindi": "हिन्दी",
+    "gujarati": "ગુજરાતી",
+    "tamil": "தமிழ்",
+    "telugu": "తెలుగు",
+    "bengali": "বাংলা",
+    "arabic": "العربية",
+    "urdu": "اردو"
+  },
+  "accessibility": {
+    "skipToContent": "انتقل إلى المحتوى الرئيسي",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "toggleTheme": "تبديل الموضوع",
+    "changeLanguage": "تغيير اللغة"
+  }
+}

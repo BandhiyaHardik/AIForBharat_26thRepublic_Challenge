@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mandi-Mitra · Farmer Profile</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    :root {
+      color-scheme: light;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --primary: #FF671F;
+      --secondary: #046A38;
+      --accent: #667eea;
+      --surface: rgba(255, 255, 255, 0.75);
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --muted: #64748b;
+      --border: rgba(255, 103, 31, 0.18);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f0f9ff 0%, #fffaf0 45%, #f0fdf4 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .layout {
+      width: min(1040px, 100%);
+      backdrop-filter: blur(18px);
+      background: var(--card-bg);
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      box-shadow: 0 30px 60px -24px rgba(15, 23, 42, 0.35);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .layout::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 5px;
+      background: linear-gradient(90deg, #FF671F 0%, #FFFFFF 50%, #046A38 100%);
+    }
+
+    .layout::after {
+      content: '';
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: -20px;
+      height: 55px;
+      border-radius: 24px;
+      background: radial-gradient(ellipse at center, rgba(255, 103, 31, 0.15), transparent 65%);
+      pointer-events: none;
+    }
+
+    header.app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 36px 20px;
+      border-bottom: 1px solid rgba(255, 103, 31, 0.15);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #FF671F 0%, #FFFFFF 45%, #046A38 100%);
+      color: white;
+      font-size: 1.4rem;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      color: var(--primary);
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(4, 106, 56, 0.15);
+      color: var(--secondary);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    main {
+      padding: 40px 36px 32px;
+      display: grid;
+      gap: 28px;
+    }
+
+    .profile-header {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: minmax(240px, 1fr) 2fr;
+      align-items: center;
+    }
+
+    .avatar-card {
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      background: var(--surface);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 103, 31, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 32px;
+      display: grid;
+      place-items: center;
+      font-size: 72px;
+      background: linear-gradient(135deg, #FF671F 0%, #FFFFFF 45%, #046A38 100%);
+      color: #fff;
+      box-shadow: 0 18px 40px -16px rgba(255, 103, 31, 0.45);
+    }
+
+    .profile-info h2 {
+      margin: 0;
+      font-size: 2.1rem;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+    }
+
+    .profile-info p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 103, 31, 0.2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .grid-two {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .panel {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid rgba(255, 103, 31, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .panel strong {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .panel ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .form-field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .form-field input,
+    .form-field textarea {
+      border-radius: 12px;
+      border: 1px solid rgba(255, 103, 31, 0.22);
+      padding: 0.6rem 0.75rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text);
+    }
+
+    .form-field textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .status {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-top: 8px;
+    }
+
+    .status.error {
+      color: #b91c1c;
+    }
+
+    .photo-preview {
+      width: 100%;
+      min-height: 160px;
+      border-radius: 18px;
+      border: 1px dashed rgba(255, 103, 31, 0.3);
+      background: rgba(255, 255, 255, 0.8);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      margin-bottom: 16px;
+      color: var(--muted);
+      text-align: center;
+      padding: 12px;
+    }
+
+    .photo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .btn.alt {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--primary);
+      border: 1px solid rgba(255, 103, 31, 0.25);
+    }
+
+    .btn.alt:hover {
+      background: rgba(255, 255, 255, 1);
+    }
+
+    .stats-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+
+    .stat-card {
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 103, 31, 0.15);
+      display: grid;
+      gap: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      color: var(--muted);
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 103, 31, 0.12);
+      color: var(--primary);
+      box-shadow: 0 6px 16px rgba(255, 103, 31, 0.18);
+    }
+
+    .nav-link.active {
+      background: linear-gradient(135deg, #FF7A2A 0%, #FF671F 100%);
+      color: #fff;
+      box-shadow: 0 12px 22px rgba(255, 103, 31, 0.25);
+    }
+
+    .nav-link.accent {
+      background: rgba(4, 106, 56, 0.08);
+      color: var(--secondary);
+      border: 1px solid rgba(4, 106, 56, 0.18);
+    }
+
+    .nav-link.accent:hover {
+      background: rgba(4, 106, 56, 0.18);
+      color: var(--secondary);
+    }
+
+    .stat-meta {
+      .auth-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      footer.app-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 32px;
+        background: rgba(255, 255, 255, 0.85);
+        border-top: 1px solid rgba(255, 103, 31, 0.15);
+        font-size: 0.9rem;
+        color: var(--muted);
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .footer-links {
+        display: inline-flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .footer-links a:hover {
+        color: var(--primary);
+      }
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(4, 106, 56, 0.18);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(255, 103, 31, 0.35);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 1);
+      border-color: rgba(255, 103, 31, 0.6);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(255, 103, 31, 0.15);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid rgba(255, 103, 31, 0.35);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 920px) {
+      .profile-header {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 16px;
+      }
+
+      header.app-header {
+        padding: 24px 20px 16px;
+      }
+
+      main {
+        padding: 28px 20px;
+      }
+
+      footer.app-footer {
+        padding: 16px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-badge">👨‍🌾</div>
+        <div>
+          <h1>Mandi-Mitra</h1>
+          <span>Farmer profile console</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link" href="/">Dashboard</a>
+          <a class="nav-link" href="/navigation.html">Navigate</a>
+          <a class="nav-link" href="/compare.html">Compare</a>
+          <a class="nav-link active" href="/profile.html" aria-current="page">Profile</a>
+          <a class="nav-link accent" href="/auth.html?next=/profile.html" id="header-auth-link">Sign in</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="profile-header">
+        <div class="avatar-card">
+          <div class="avatar" id="profile-initials">MM</div>
+          <p style="margin-top:16px; color: var(--muted); font-size:0.9rem; text-align:center;">Verified partner since 2015</p>
+        </div>
+        <div class="profile-info">
+          <h2 id="profile-name">Loading farmer...</h2>
+          <p id="profile-location">Fetching location...</p>
+          <div class="pill" id="profile-pill">Preferred seller</div>
+          <div class="chip-row" id="profile-tags"></div>
+          <div class="stats-grid" style="margin-top: 20px;">
+            <div class="stat-card">
+              <span class="stat-label">Annual revenue</span>
+              <span class="stat-value" id="profile-revenue">₹--</span>
+              <span class="stat-meta">Across top 3 crops</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Average rating</span>
+              <span class="stat-value" id="profile-rating">4.7</span>
+              <span class="stat-meta">Transporters feedback</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">AI reliability</span>
+              <span class="stat-value" id="profile-ai">92%</span>
+              <span class="stat-meta">Recommendation adherence</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid-two">
+        <div class="panel">
+          <strong>Account sync</strong>
+          <p class="status" id="auth-status">Checking your session...</p>
+          <div class="auth-actions">
+            <a class="btn btn-primary" href="/auth.html?next=/profile.html" id="manage-account">Open account portal</a>
+            <button type="button" class="btn btn-outline" id="signout-button" disabled>Sign out</button>
+          </div>
+          <p class="note" id="sync-note">Stay signed in to sync profile updates across your devices.</p>
+        </div>
+        <div class="panel">
+          <strong>Profile photo</strong>
+          <div class="photo-preview" id="photo-preview">Upload a recent profile photo</div>
+          <form id="photo-form" enctype="multipart/form-data">
+            <div class="form-field">
+              <label for="photo-input">Choose image</label>
+              <input id="photo-input" type="file" name="photo" accept="image/*" required />
+            </div>
+            <button type="submit" class="btn btn-secondary">Upload photo</button>
+            <p class="note">Accepted formats: JPG, PNG · Max 5MB</p>
+          </form>
+          <p class="status" id="photo-status"></p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <strong>Update basic details</strong>
+        <form id="profile-form">
+          <div class="form-field">
+            <label for="profile-name-input">Farmer name</label>
+            <input id="profile-name-input" name="name" type="text" placeholder="Mahendra Patel" required />
+          </div>
+          <div class="form-field">
+            <label for="profile-location-input">Location</label>
+            <input id="profile-location-input" name="location" type="text" placeholder="Sanand, Ahmedabad" required />
+          </div>
+          <div class="form-field">
+            <label for="profile-tags-input">Tags (comma separated)</label>
+            <input id="profile-tags-input" name="tags" type="text" placeholder="Premium cotton partner, Viksit Bharat cohort" />
+          </div>
+          <div class="form-field">
+            <label for="profile-contact-input">Contact lines (one per line)</label>
+            <textarea id="profile-contact-input" name="contact" placeholder="Mobile: +91..."></textarea>
+          </div>
+          <div class="form-field">
+            <label for="profile-operations-input">Operations (one per line)</label>
+            <textarea id="profile-operations-input" name="operations" placeholder="Fleet: 1 mini-truck"></textarea>
+          </div>
+          <button type="submit" class="btn btn-outline">Save profile details</button>
+        </form>
+        <p class="status" id="profile-status"></p>
+      </section>
+
+      <section class="grid-two">
+        <div class="panel">
+          <strong>Contact & support</strong>
+          <ul id="profile-contact"></ul>
+        </div>
+        <div class="panel">
+          <strong>Operational readiness</strong>
+          <ul id="profile-operations"></ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <strong>Season insights</strong>
+        <ul id="profile-insights"></ul>
+      </section>
+
+      <section class="panel">
+        <strong>Upcoming goals</strong>
+        <ul id="profile-goals"></ul>
+      </section>
+
+      <div class="cta-wrap">
+        <a class="btn btn-primary" href="/navigation.html?mandi=kalupur" rel="noopener">View best route</a>
+        <a class="btn btn-secondary" href="/compare.html" rel="noopener">Compare markets</a>
+        <a class="btn btn-outline" href="/" id="back-link">← Back to dashboard</a>
+      </div>
+    </main>
+    <footer class="app-footer">
+      <span>© 2026 Mandi-Mitra · Empowering Bharat's farmers</span>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Support</a>
+        <a href="mailto:support@mandi-mitra.in">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const isLocalhost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+      const guessedApiBase = `${window.location.protocol}//${window.location.hostname}${isLocalhost ? ':4000' : ''}`;
+      const API_BASE = window.API_BASE ?? guessedApiBase;
+      const LOCAL_PROFILE_KEY = 'mandi-mitra-profile';
+      const LOCAL_USER_KEY = 'mandi-mitra-user';
+      let apiAvailable = false;
+
+      const defaultProfile = {
+        name: 'Mahendra Patel',
+        initials: 'MP',
+        location: 'Sanand, Ahmedabad · Gujarat',
+        tags: ['Premium cotton partner', 'Viksit Bharat cohort', 'MSP aware farmer'],
+        revenue: 820000,
+        rating: 4.7,
+        aiReliability: 92,
+        contact: [
+          'Mobile: +91 98765 43210',
+          'WhatsApp: Same as mobile',
+          'Preferred language: Gujarati, Hindi',
+          'Email: mahendra.patel@mandi-mitra.in'
+        ],
+        operations: [
+          'Fleet: 1 owned mini-truck, 2 partner vehicles',
+          'Cold storage tie-up: Yes (Satyam Warehousing)',
+          'Digital payments: Enabled (UPI & ONDC)',
+          'Insurance: Crop and transit coverage active'
+        ],
+        insights: [
+          'Cotton grade A yields 12% above district average this season',
+          'AI suggests selling in Kalupur for best profit 4 out of last 6 trips',
+          'Evening slots at Naroda performed best in festive quarter'
+        ],
+        goals: [
+          'Expand to premium turmeric trade by July',
+          'Adopt IoT moisture sensors across 4 acres',
+          'Enroll in MSP awareness workshop (March 2026)'
+        ],
+        updatedAt: new Date().toISOString(),
+        photoUrl: null
+      };
+
+  let currentProfile = JSON.parse(JSON.stringify(defaultProfile));
+  let currentUser = null;
+
+      const elements = {
+        name: document.getElementById('profile-name'),
+        location: document.getElementById('profile-location'),
+        initials: document.getElementById('profile-initials'),
+        tags: document.getElementById('profile-tags'),
+        revenue: document.getElementById('profile-revenue'),
+        rating: document.getElementById('profile-rating'),
+        ai: document.getElementById('profile-ai'),
+        contact: document.getElementById('profile-contact'),
+        operations: document.getElementById('profile-operations'),
+        insights: document.getElementById('profile-insights'),
+        goals: document.getElementById('profile-goals'),
+        pill: document.getElementById('profile-pill'),
+        photoPreview: document.getElementById('photo-preview'),
+        authStatus: document.getElementById('auth-status'),
+        photoStatus: document.getElementById('photo-status'),
+        profileStatus: document.getElementById('profile-status'),
+        nameInput: document.getElementById('profile-name-input'),
+        locationInput: document.getElementById('profile-location-input'),
+        tagsInput: document.getElementById('profile-tags-input'),
+        contactInput: document.getElementById('profile-contact-input'),
+        operationsInput: document.getElementById('profile-operations-input'),
+        photoForm: document.getElementById('photo-form'),
+        profileForm: document.getElementById('profile-form'),
+        signoutButton: document.getElementById('signout-button'),
+        syncNote: document.getElementById('sync-note'),
+        manageAccount: document.getElementById('manage-account'),
+        headerAuthLink: document.getElementById('header-auth-link'),
+        backLink: document.getElementById('back-link')
+      };
+
+      const loadLocalProfile = () => {
+        try {
+          const stored = localStorage.getItem(LOCAL_PROFILE_KEY);
+          return stored ? JSON.parse(stored) : null;
+        } catch (error) {
+          console.warn('Unable to parse local profile', error);
+          return null;
+        }
+      };
+
+      const saveLocalProfile = (profile) => {
+        try {
+          localStorage.setItem(LOCAL_PROFILE_KEY, JSON.stringify(profile));
+        } catch (error) {
+          console.warn('Unable to persist profile locally', error);
+        }
+      };
+
+      const loadLocalUser = () => {
+        try {
+          const stored = localStorage.getItem(LOCAL_USER_KEY);
+          return stored ? JSON.parse(stored) : null;
+        } catch (error) {
+          console.warn('Unable to parse local user', error);
+          return null;
+        }
+      };
+
+      const saveLocalUser = (user) => {
+        try {
+          localStorage.setItem(LOCAL_USER_KEY, JSON.stringify(user));
+        } catch (error) {
+          console.warn('Unable to persist user locally', error);
+        }
+      };
+
+      const clearLocalUser = () => {
+        try {
+          localStorage.removeItem(LOCAL_USER_KEY);
+        } catch (error) {
+          console.warn('Unable to clear user locally', error);
+        }
+      };
+
+      const updateAccountLinks = (state) => {
+        const { headerAuthLink, manageAccount } = elements;
+        if (state === 'signed-in') {
+          if (headerAuthLink) {
+            headerAuthLink.textContent = 'Account';
+            headerAuthLink.classList.remove('accent');
+          }
+          if (manageAccount) {
+            manageAccount.textContent = 'Manage account';
+          }
+        } else if (state === 'offline-cache') {
+          if (headerAuthLink) {
+            headerAuthLink.textContent = 'Account (offline)';
+            headerAuthLink.classList.add('accent');
+          }
+          if (manageAccount) {
+            manageAccount.textContent = 'Open account portal';
+          }
+        } else {
+          if (headerAuthLink) {
+            headerAuthLink.textContent = 'Sign in';
+            headerAuthLink.classList.add('accent');
+          }
+          if (manageAccount) {
+            manageAccount.textContent = 'Sign in to sync';
+          }
+        }
+      };
+
+      const setStatus = (el, message, isError = false) => {
+        if (!el) return;
+        el.textContent = message;
+        el.classList.toggle('error', Boolean(isError));
+      };
+
+      const renderList = (items, container) => {
+        container.innerHTML = '';
+        items.forEach((item) => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          container.appendChild(li);
+        });
+      };
+
+      const renderTags = (tags) => {
+        elements.tags.innerHTML = '';
+        tags.forEach((tag) => {
+          const span = document.createElement('span');
+          span.className = 'chip';
+          span.textContent = tag;
+          elements.tags.appendChild(span);
+        });
+      };
+
+      const renderPhoto = (photoUrl, initials) => {
+        const avatar = elements.initials;
+        avatar.innerHTML = '';
+        avatar.style.color = '#fff';
+
+        if (photoUrl) {
+          const fullUrl = photoUrl.startsWith('http') ? photoUrl : `${API_BASE}${photoUrl}`;
+          elements.photoPreview.innerHTML = `<img src="${fullUrl}" alt="Profile photo" />`;
+          const img = document.createElement('img');
+          img.src = fullUrl;
+          img.alt = 'Profile photo';
+          img.style.width = '100%';
+          img.style.height = '100%';
+          img.style.objectFit = 'cover';
+          img.style.borderRadius = 'inherit';
+          avatar.appendChild(img);
+          avatar.style.background = 'transparent';
+        } else {
+          elements.photoPreview.textContent = 'Upload a recent profile photo';
+          avatar.style.background = 'linear-gradient(135deg, #FF671F 0%, #FFFFFF 45%, #046A38 100%)';
+          avatar.textContent = initials ?? 'MM';
+        }
+      };
+
+      const renderProfile = (profile) => {
+        currentProfile = profile;
+        elements.name.textContent = profile.name;
+        elements.location.textContent = profile.location;
+        elements.revenue.textContent = `₹${Number(profile.revenue ?? 0).toLocaleString('en-IN')}`;
+        elements.rating.textContent = Number(profile.rating ?? 0).toFixed(1);
+        elements.ai.textContent = `${profile.aiReliability ?? 0}%`;
+        renderTags(profile.tags ?? []);
+        renderList(profile.contact ?? [], elements.contact);
+        renderList(profile.operations ?? [], elements.operations);
+        renderList(profile.insights ?? [], elements.insights);
+        renderList(profile.goals ?? [], elements.goals);
+        renderPhoto(profile.photoUrl, profile.initials);
+
+        const updatedAt = profile.updatedAt ? new Date(profile.updatedAt) : new Date();
+        elements.pill.textContent = `Updated ${updatedAt.toLocaleString('en-IN', {
+          hour: 'numeric',
+          minute: '2-digit',
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric'
+        })}`;
+
+        elements.nameInput.value = profile.name ?? '';
+        elements.locationInput.value = profile.location ?? '';
+        elements.tagsInput.value = (profile.tags ?? []).join(', ');
+        elements.contactInput.value = (profile.contact ?? []).join('\n');
+        elements.operationsInput.value = (profile.operations ?? []).join('\n');
+
+        saveLocalProfile(profile);
+      };
+
+      const storePhotoLocally = (file) => {
+        if (!file) {
+          setStatus(elements.photoStatus, 'Please choose an image first', true);
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = reader.result;
+          const updated = {
+            ...currentProfile,
+            photoUrl: dataUrl,
+            updatedAt: new Date().toISOString()
+          };
+          renderProfile(updated);
+          setStatus(elements.photoStatus, 'Photo stored locally (offline mode)');
+          elements.photoForm.reset();
+        };
+        reader.onerror = () => {
+          setStatus(elements.photoStatus, 'Failed to read image locally', true);
+        };
+        reader.readAsDataURL(file);
+      };
+
+      const checkServerAvailability = async () => {
+        try {
+          const response = await fetch(`${API_BASE}/api/health`, { cache: 'no-store' });
+          apiAvailable = response.ok;
+          if (!apiAvailable) {
+            throw new Error('Health check failed');
+          }
+        } catch (error) {
+          apiAvailable = false;
+          console.warn('API unavailable, switching to offline mode:', error.message);
+        }
+        if (elements.syncNote) {
+          elements.syncNote.textContent = apiAvailable
+            ? 'Stay signed in to sync profile updates across your devices.'
+            : 'Offline mode: we will queue profile changes until connectivity is restored.';
+        }
+        return apiAvailable;
+      };
+
+      const fetchProfile = async () => {
+        const localProfile = loadLocalProfile();
+        if (localProfile) {
+          renderProfile(localProfile);
+        } else {
+          renderProfile(defaultProfile);
+        }
+
+        const available = apiAvailable || await checkServerAvailability();
+        if (!available) {
+          setStatus(elements.profileStatus, 'Offline mode: changes stay on this device');
+          return;
+        }
+
+        try {
+          const response = await fetch(`${API_BASE}/api/profile`, {
+            credentials: 'include'
+          });
+          if (!response.ok) {
+            throw new Error(`Profile load failed (${response.status})`);
+          }
+          const profile = await response.json();
+          renderProfile(profile);
+          setStatus(elements.profileStatus, 'Profile synced with server');
+        } catch (error) {
+          setStatus(elements.profileStatus, `Using offline profile data (${error.message})`, true);
+          console.warn('Profile sync failed:', error);
+        }
+      };
+
+      const fetchSession = async () => {
+        const localUser = loadLocalUser();
+        if (localUser) {
+          currentUser = localUser;
+          const localLabel = localUser.offline ? 'Signed in locally' : 'Last signed in';
+          setStatus(elements.authStatus, `${localLabel} as ${localUser.email}`);
+          if (elements.signoutButton) {
+            elements.signoutButton.disabled = false;
+          }
+          updateAccountLinks(localUser.offline ? 'offline-cache' : 'signed-in');
+        } else {
+          currentUser = null;
+          setStatus(elements.authStatus, 'Not signed in');
+          if (elements.signoutButton) {
+            elements.signoutButton.disabled = true;
+          }
+          updateAccountLinks('signed-out');
+        }
+
+        const available = apiAvailable || await checkServerAvailability();
+        if (!available) {
+          if (localUser) {
+            setStatus(elements.authStatus, `Offline mode · using cached sign-in for ${localUser.email}`);
+            updateAccountLinks('offline-cache');
+          } else {
+            setStatus(elements.authStatus, 'Offline mode: sign in to save locally');
+            updateAccountLinks('signed-out');
+          }
+          return;
+        }
+
+        try {
+          const response = await fetch(`${API_BASE}/api/auth/session`, {
+            credentials: 'include'
+          });
+          if (!response.ok) {
+            throw new Error('Session check failed');
+          }
+          const data = await response.json();
+          if (data.authenticated) {
+            currentUser = data.user;
+            saveLocalUser(data.user);
+            setStatus(elements.authStatus, `Signed in as ${data.user.email}`);
+            if (elements.signoutButton) {
+              elements.signoutButton.disabled = false;
+            }
+            updateAccountLinks('signed-in');
+          } else {
+            currentUser = null;
+            clearLocalUser();
+            setStatus(elements.authStatus, 'Not signed in');
+            if (elements.signoutButton) {
+              elements.signoutButton.disabled = true;
+            }
+            updateAccountLinks('signed-out');
+          }
+        } catch (error) {
+          setStatus(elements.authStatus, `Offline mode: ${error.message}`, true);
+          if (currentUser) {
+            updateAccountLinks('offline-cache');
+          }
+        }
+      };
+
+      elements.signoutButton?.addEventListener('click', async () => {
+        setStatus(elements.authStatus, 'Signing out...');
+
+        const available = apiAvailable || await checkServerAvailability();
+        if (!available) {
+          clearLocalUser();
+          currentUser = null;
+          if (elements.signoutButton) {
+            elements.signoutButton.disabled = true;
+          }
+          setStatus(elements.authStatus, 'Signed out locally');
+          updateAccountLinks('signed-out');
+          return;
+        }
+
+        try {
+          const response = await fetch(`${API_BASE}/api/auth/logout`, {
+            method: 'POST',
+            credentials: 'include'
+          });
+
+          if (!response.ok) {
+            throw new Error('Sign-out failed');
+          }
+
+          clearLocalUser();
+          currentUser = null;
+          if (elements.signoutButton) {
+            elements.signoutButton.disabled = true;
+          }
+          setStatus(elements.authStatus, 'Signed out');
+          updateAccountLinks('signed-out');
+        } catch (error) {
+          setStatus(elements.authStatus, error.message ?? 'Unable to sign out', true);
+        }
+      });
+
+      elements.photoForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        setStatus(elements.photoStatus, 'Uploading photo...');
+
+        const available = apiAvailable || await checkServerAvailability();
+        if (!available) {
+          storePhotoLocally(event.target.photo.files[0]);
+          return;
+        }
+
+        try {
+          const response = await fetch(`${API_BASE}/api/profile/photo`, {
+            method: 'POST',
+            credentials: 'include',
+            body: formData
+          });
+
+          if (!response.ok) {
+            throw new Error('Photo upload failed');
+          }
+
+          const data = await response.json();
+          renderProfile(data.profile);
+          setStatus(elements.photoStatus, 'Photo updated successfully');
+          event.target.reset();
+        } catch (error) {
+          storePhotoLocally(event.target.photo.files[0]);
+          setStatus(elements.photoStatus, `${error.message} · kept locally`, true);
+        }
+      });
+
+      elements.profileForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const form = event.target;
+        const tags = form.tags.value
+          .split(',')
+          .map((tag) => tag.trim())
+          .filter(Boolean);
+        const contact = form.contact.value
+          .split('\n')
+          .map((entry) => entry.trim())
+          .filter(Boolean);
+        const operations = form.operations.value
+          .split('\n')
+          .map((entry) => entry.trim())
+          .filter(Boolean);
+
+        const payload = {
+          name: form.name.value.trim(),
+          location: form.location.value.trim(),
+          tags,
+          contact,
+          operations
+        };
+
+        setStatus(elements.profileStatus, 'Saving profile...');
+
+        const available = apiAvailable || await checkServerAvailability();
+        if (!available) {
+          const updated = {
+            ...currentProfile,
+            ...payload,
+            updatedAt: new Date().toISOString()
+          };
+          renderProfile(updated);
+          setStatus(elements.profileStatus, 'Profile saved locally (offline mode)');
+          return;
+        }
+
+        try {
+          const response = await fetch(`${API_BASE}/api/profile`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error('Profile update failed');
+          }
+
+          const data = await response.json();
+          renderProfile(data.profile);
+          setStatus(elements.profileStatus, 'Profile saved successfully');
+        } catch (error) {
+          const updated = {
+            ...currentProfile,
+            ...payload,
+            updatedAt: new Date().toISOString()
+          };
+          renderProfile(updated);
+          setStatus(elements.profileStatus, `${error.message} · kept locally`, true);
+        }
+      });
+
+      elements.backLink.addEventListener('click', (event) => {
+        if (window.history.length > 1) {
+          event.preventDefault();
+          history.back();
+        }
+      });
+
+      fetchSession();
+      fetchProfile();
+    })();
+  </script>
+</body>
+</html>
