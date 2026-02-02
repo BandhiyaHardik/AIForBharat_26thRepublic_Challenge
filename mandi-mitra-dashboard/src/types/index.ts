@@ -53,6 +53,17 @@ export type {
   ProfitComparison,
 } from './profit';
 
+export type {
+  UserRole,
+  AdminUserSummary,
+  AdminUserListResponse,
+  AdminRoleUpdateResponse,
+  AdminCreateUserRequest,
+  AdminCreateUserResponse,
+} from './user';
+
+export { USER_ROLES } from './user';
+
 export {
   COST_CONSTANTS,
   calculateRevenue,
@@ -83,6 +94,21 @@ export {
   prefersReducedMotion,
   prefersHighContrast,
 } from './theme';
+
+// Inventory types
+export type {
+  InventoryItem,
+  InventoryStats,
+  InventoryListResponse,
+  InventoryFormInput,
+  InventoryFilters,
+  InventoryStatus,
+  InventoryCondition,
+  InventoryUnit,
+  InventoryReadiness,
+  InventoryReadinessTotals,
+  InventoryHoldingSnapshot,
+} from './inventory';
 
 // Common utility types
 export interface APIResponse<T> {

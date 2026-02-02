@@ -12,8 +12,35 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Mandi-Mitra" />
     <title>Mandi-Mitra: Digital Lifeline for Viksit Bharat 🇮🇳</title>
+    <script src="/scripts/identity.js" defer></script>
   </head>
   <body>
+    <script>
+      (function enforceAuth() {
+        var AUTH_KEY = 'mandi-mitra-auth-state';
+        var shouldRedirect = false;
+
+        try {
+          var stored = window.localStorage.getItem(AUTH_KEY);
+          if (!stored) {
+            shouldRedirect = true;
+          } else {
+            var parsed = JSON.parse(stored);
+            if (!parsed || !parsed.signedIn) {
+              shouldRedirect = true;
+            }
+          }
+        } catch (error) {
+          console.warn('Unable to inspect auth state, redirecting to login', error);
+          shouldRedirect = true;
+        }
+
+        if (shouldRedirect) {
+          var next = encodeURIComponent(window.location.pathname + window.location.search + window.location.hash);
+          window.location.replace('/auth.html?next=' + next);
+        }
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

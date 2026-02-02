@@ -24,8 +24,8 @@ export interface MandiData {
   /** Price change percentage (positive for increase, negative for decrease) */
   priceChangePercent?: number;
   
-  /** AI-generated score from 0-100 */
-  aiScore: number;
+  /** Legacy AI-generated score from 0-100 (kept for backward compatibility) */
+  aiScore?: number;
   
   /** Current demand level */
   demandLevel: 'high' | 'medium' | 'low';
@@ -97,18 +97,22 @@ export const DEMAND_LEVEL_COLORS = {
  * AI Score color coding
  */
 export const AI_SCORE_COLORS = {
-  excellent: 'text-green-600 bg-green-100', // >80
-  good: 'text-yellow-600 bg-yellow-100',    // 60-80
-  poor: 'text-red-600 bg-red-100',          // <60
+  excellent: 'text-green-600 bg-green-100',
+  positive: 'text-emerald-700 bg-emerald-100',
+  neutral: 'text-yellow-700 bg-yellow-100',
+  caution: 'text-orange-700 bg-orange-100',
+  risk: 'text-red-700 bg-red-100',
 } as const;
 
 /**
  * Helper function to get AI score color class
  */
 export const getAIScoreColor = (score: number): string => {
-  if (score > 80) return AI_SCORE_COLORS.excellent;
-  if (score >= 60) return AI_SCORE_COLORS.good;
-  return AI_SCORE_COLORS.poor;
+  if (score >= 90) return AI_SCORE_COLORS.excellent;
+  if (score >= 75) return AI_SCORE_COLORS.positive;
+  if (score >= 60) return AI_SCORE_COLORS.neutral;
+  if (score >= 40) return AI_SCORE_COLORS.caution;
+  return AI_SCORE_COLORS.risk;
 };
 
 /**
@@ -133,4 +137,24 @@ export interface MandiComparison {
   bestChoice: MandiData;
   recommendations: string[];
   lastUpdated: Date;
+}
+
+export type MandiAIInsightLabel = 'excellent' | 'positive' | 'neutral' | 'caution' | 'risk';
+
+export interface MandiAIInsightReason {
+  title: string;
+  impact: 'positive' | 'negative';
+  detail: string;
+  weight: number;
+}
+
+export interface MandiAIInsight {
+  mandiId: string;
+  score: number;
+  label: MandiAIInsightLabel;
+  summary: string;
+  recommendedAction: string;
+  confidence: 'high' | 'medium' | 'low';
+  signals: MandiAIInsightReason[];
+  cautions: MandiAIInsightReason[];
 }

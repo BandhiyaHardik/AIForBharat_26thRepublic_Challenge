@@ -1,6 +1,7 @@
 import type { MandiData } from '../types/mandi';
 
 export const farmerProfile = {
+  id: 'f001',
   name: {
     en: 'Hardik',
     gu: 'હરદીક',

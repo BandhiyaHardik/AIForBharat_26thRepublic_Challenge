@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Clock, User, MapPin, Menu, X } from 'lucide-react';
+import { Clock, User, MapPin, Menu, X, LogOut, Shield } from 'lucide-react';
 import LanguageSwitcher from './LanguageSwitcher';
 import ThemeSwitcher from './ThemeSwitcher';
 
@@ -8,12 +8,22 @@ interface HeaderProps {
   className?: string;
   onViewProfile?: () => void;
   onMarketAlerts?: () => void;
+  onLogout?: () => void;
+  farmerName?: string;
+  accountId?: string;
+  isAdmin?: boolean;
+  onAdminDashboard?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({ 
   className = '', 
   onViewProfile,
-  onMarketAlerts 
+  onMarketAlerts,
+  onLogout,
+  farmerName,
+  accountId,
+  isAdmin = false,
+  onAdminDashboard,
 }) => {
   const { t, i18n } = useTranslation();
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -86,9 +96,9 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="flex items-center gap-2 px-3 py-2 bg-primary/5 rounded-lg">
                 <User className="w-4 h-4 text-primary" />
                 <span className="font-medium text-primary">
-                  {t('header.farmerName')}
+                  {farmerName ?? t('header.farmerName')}
                 </span>
-                <span className="text-xs bg-primary/10 px-2 py-1 rounded">ID: FM001</span>
+                <span className="text-xs bg-primary/10 px-2 py-1 rounded">ID: {accountId ?? 'f001'}</span>
               </div>
 
               <div className="flex items-center gap-2 px-3 py-2 bg-secondary/5 rounded-lg">
@@ -116,6 +126,17 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="hidden lg:flex items-center gap-3">
               <LanguageSwitcher />
               <ThemeSwitcher />
+
+              {isAdmin && onAdminDashboard && (
+                <button
+                  type="button"
+                  onClick={onAdminDashboard}
+                  className="inline-flex items-center gap-2 rounded-lg border border-emerald-400/40 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-200 transition-colors hover:border-emerald-300"
+                >
+                  <Shield className="h-4 w-4" />
+                  Admin console
+                </button>
+              )}
               
               {/* Quick Stats */}
               <div className="flex items-center gap-4 ml-4 pl-4 border-l border-gray-200 dark:border-gray-700">
@@ -128,6 +149,24 @@ export const Header: React.FC<HeaderProps> = ({
                   <div className="text-xs text-secondary">Best Price</div>
                 </div>
               </div>
+
+              {accountId && (
+                <div className="flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-3 py-2 text-xs font-semibold text-primary">
+                  <User className="h-4 w-4" />
+                  <span className="truncate max-w-[140px]" title={accountId}>{accountId}</span>
+                </div>
+              )}
+
+              {onLogout && (
+                <button
+                  type="button"
+                  onClick={onLogout}
+                  className="inline-flex items-center gap-2 rounded-lg border border-primary/40 px-3 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary/10"
+                >
+                  <LogOut className="h-4 w-4" />
+                  Sign out
+                </button>
+              )}
             </div>
 
             {/* Mobile Menu Button */}
@@ -181,6 +220,22 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   Market Alerts
                 </button>
+                {isAdmin && onAdminDashboard && (
+                  <button
+                    onClick={onAdminDashboard}
+                    className="px-4 py-2 bg-emerald-500/10 text-emerald-200 rounded-lg font-medium border border-emerald-400/60 hover:bg-emerald-500/20 transition-colors"
+                  >
+                    Admin console
+                  </button>
+                )}
+                {onLogout && (
+                  <button
+                    onClick={onLogout}
+                    className="px-4 py-2 bg-white/10 text-primary rounded-lg font-medium border border-primary/40 hover:bg-white/20 transition-colors"
+                  >
+                    Sign out
+                  </button>
+                )}
               </div>
             </div>
           </div>

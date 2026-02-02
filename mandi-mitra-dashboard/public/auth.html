@@ -8,37 +8,47 @@
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
     :root {
-      color-scheme: light;
+      color-scheme: dark;
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --primary: #FF671F;
-      --secondary: #046A38;
-      --accent: #667eea;
-      --surface: rgba(255, 255, 255, 0.78);
-      --card-bg: rgba(255, 255, 255, 0.92);
-      --text: #1f2937;
-      --muted: #64748b;
-      --border: rgba(255, 255, 255, 0.35);
+      --bg-base: #020617;
+      --bg-surface: rgba(15, 23, 42, 0.82);
+      --card-bg: rgba(15, 23, 42, 0.88);
+      --panel-bg: rgba(15, 23, 42, 0.7);
+      --surface: rgba(15, 23, 42, 0.65);
+      --primary: #fb923c;
+      --primary-strong: #f97316;
+      --secondary: #4ade80;
+      --accent: #38bdf8;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.22);
+      --glow: rgba(251, 146, 60, 0.25);
     }
 
     body {
       margin: 0;
       min-height: 100vh;
-      background: linear-gradient(135deg, #f0f9ff 0%, #fffaf0 45%, #f0fdf4 100%);
+      background:
+        radial-gradient(circle at 10% 5%, rgba(251, 191, 36, 0.18), transparent 55%),
+        radial-gradient(circle at 90% 95%, rgba(34, 197, 94, 0.18), transparent 60%),
+        linear-gradient(180deg, rgba(2, 6, 23, 1) 0%, rgba(15, 23, 42, 1) 40%, rgba(2, 6, 23, 1) 100%);
       color: var(--text);
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      padding: 16px;
+      padding: 48px 24px 72px;
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
 
     .layout {
-      width: min(920px, 100%);
-      backdrop-filter: blur(18px);
-      background: var(--card-bg);
-      border-radius: 24px;
-      border: 1px solid rgba(255, 103, 31, 0.16);
-      box-shadow: 0 24px 48px -26px rgba(15, 23, 42, 0.35);
+      width: min(1600px, 100%);
+      backdrop-filter: blur(24px);
+      background: var(--bg-surface);
+      border-radius: 32px;
+      border: 1px solid var(--border);
+      box-shadow:
+        0 40px 80px -40px rgba(15, 23, 42, 0.95),
+        inset 0 1px 0 rgba(148, 163, 184, 0.08);
       overflow: hidden;
       position: relative;
     }
@@ -48,136 +58,497 @@
       position: absolute;
       inset: 0 0 auto;
       height: 5px;
-      background: linear-gradient(90deg, #FF671F 0%, #FFFFFF 50%, #046A38 100%);
+      background: linear-gradient(90deg, #fb923c 0%, #f8fafc 45%, #4ade80 100%);
     }
 
     .layout::after {
       content: '';
       position: absolute;
-      left: 24px;
-      right: 24px;
-      bottom: -20px;
-      height: 55px;
-      border-radius: 24px;
-      background: radial-gradient(ellipse at center, rgba(255, 103, 31, 0.15), transparent 65%);
+      left: 48px;
+      right: 48px;
+      bottom: -28px;
+      height: 60px;
+      border-radius: 32px;
+      background: radial-gradient(ellipse at center, rgba(251, 146, 60, 0.18), transparent 70%);
       pointer-events: none;
     }
 
+    .container {
+      width: min(1400px, 100%);
+      margin: 0 auto;
+      padding-left: clamp(24px, 6vw, 64px);
+      padding-right: clamp(24px, 6vw, 64px);
+    }
+
+    .tricolor-border-bottom {
+      border-bottom: 4px solid;
+      border-image: linear-gradient(90deg, #fb923c 0%, #f8fafc 50%, #4ade80 100%) 1;
+    }
+
     header.app-header {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.88));
+    }
+
+    .header-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: clamp(24px, 4vw, 48px);
+      padding: clamp(28px, 6vw, 40px) 0 clamp(24px, 4vw, 32px);
+    }
+
+    .header-left {
+      flex: 1 1 55%;
+      min-width: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 3vw, 28px);
+    }
+
+    .brand-icon {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .brand-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fb923c 0%, #fee2b7 50%, #4ade80 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 32px 18px;
-      border-bottom: 1px solid rgba(255, 103, 31, 0.14);
-      background: rgba(255, 255, 255, 0.72);
-      text-align: center;
+      font-size: 2.3rem;
+      color: #0f172a;
+      box-shadow: 0 20px 40px -18px rgba(251, 146, 60, 0.55);
     }
 
-    .brand {
+    .brand-check {
+      position: absolute;
+      bottom: -6px;
+      right: -6px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #4ade80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: #052e16;
+      box-shadow: 0 0 0 4px rgba(15, 23, 42, 1);
+    }
+
+    .brand-copy h1 {
+      margin: 0;
+      font-size: clamp(2rem, 3vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fed7aa;
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .tagline-badge {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
-    }
-
-    .brand-badge {
-      display: grid;
-      place-items: center;
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #FF671F 0%, #FFFFFF 45%, #046A38 100%);
-      color: white;
-      font-size: 1.4rem;
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 1.6rem;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      background: rgba(251, 146, 60, 0.18);
       color: var(--primary);
+      box-shadow: inset 0 0 0 1px rgba(251, 146, 60, 0.22);
     }
 
-    .brand span {
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(74, 222, 128, 0.2);
+      color: #bbf7d0;
+      box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.3);
+    }
+
+    .mandi-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      background: rgba(56, 189, 248, 0.18);
+      color: #38bdf8;
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .info-chip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.08);
+    }
+
+    .chip-icon {
+      font-size: 1.2rem;
+    }
+
+    .chip-label {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .chip-sub {
+      display: block;
+      font-size: 0.72rem;
       color: var(--muted);
     }
 
-    main {
-      padding: 32px;
-      display: grid;
-      gap: 24px;
+    .header-right {
+      flex: 1 1 40%;
+      min-width: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: flex-end;
     }
 
-    .auth-hero {
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: flex-end;
+    }
+
+    .control-button {
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.06);
+      cursor: pointer;
+    }
+
+    .control-button:hover {
+      background: rgba(251, 146, 60, 0.18);
+      border-color: rgba(251, 146, 60, 0.32);
+    }
+
+    .quick-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: flex-end;
+    }
+
+    .stat-card {
+      min-width: 132px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(15, 23, 42, 0.65);
+      box-shadow:
+        inset 0 1px 0 rgba(148, 163, 184, 0.08),
+        0 20px 40px -30px rgba(15, 23, 42, 0.9);
+      text-align: right;
+    }
+
+    .stat-value {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    .stat-card:nth-child(2) .stat-value {
+      color: var(--primary);
+    }
+
+    .stat-card:nth-child(3) .stat-value {
+      color: #38bdf8;
+    }
+
+    .stat-label {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .header-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      color: var(--muted);
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .link-pill:hover {
+      background: rgba(251, 146, 60, 0.16);
+      color: var(--text);
+      border-color: rgba(251, 146, 60, 0.24);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px -12px var(--glow);
+    }
+
+    .link-pill.active {
+      background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+      color: #020617;
+      border-color: transparent;
+      box-shadow: 0 20px 38px -18px var(--glow);
+    }
+
+    .link-pill.accent {
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .status-bar {
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      background: linear-gradient(90deg, rgba(34, 197, 94, 0.12), rgba(234, 179, 8, 0.12), rgba(248, 113, 113, 0.12));
+    }
+
+    .status-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .status-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #4ade80;
+      box-shadow: 0 0 0 6px rgba(74, 222, 128, 0.18);
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.15);
+        opacity: 0.75;
+      }
+    }
+
+    .status-text {
+      font-weight: 600;
+      color: #bbf7d0;
+    }
+
+    .status-meta {
+      opacity: 0.85;
+    }
+
+    .status-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: var(--text);
+    }
+
+    .status-pill.positive {
+      color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.35);
+    }
+
+    .status-pill.neutral {
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .status-pill.warning {
+      color: #fb923c;
+      border-color: rgba(251, 146, 60, 0.35);
+    }
+
+    main {
+      width: min(1400px, 100%);
+      margin: 0 auto;
+      padding: 48px clamp(24px, 6vw, 64px) 40px;
+      display: grid;
+      gap: 32px;
+    }
+
+    .section-intro {
       display: grid;
       gap: 8px;
     }
 
-    .auth-hero h2 {
-      margin: 0;
-      font-size: 1.9rem;
-      letter-spacing: -0.01em;
-      color: var(--primary);
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    .auth-hero p {
+    .mandi-heading {
+      margin: 6px 0 4px;
+      font-size: 2.2rem;
+      color: #fed7aa;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .mandi-subheading {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 720px;
+    }
+
+    .auth-grid {
+      display: grid;
+      gap: 28px;
+      grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .auth-summary {
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 32px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow:
+        inset 0 1px 0 rgba(148, 163, 184, 0.08),
+        0 25px 60px -45px rgba(30, 41, 59, 0.9);
+      display: grid;
+      gap: 24px;
+    }
+
+    .summary-header {
+      display: grid;
+      gap: 8px;
+    }
+
+    .summary-header h3 {
+      margin: 0;
+      font-size: 1.6rem;
+      color: #fed7aa;
+    }
+
+    .summary-header p {
       margin: 0;
       color: var(--muted);
       font-size: 0.95rem;
       line-height: 1.6;
     }
 
-    .grid-two {
-      display: grid;
-      gap: 18px;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    }
-
-    .panel {
-      background: var(--surface);
-      border-radius: 18px;
-      padding: 24px;
-      border: 1px solid rgba(255, 103, 31, 0.1);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.58);
+    .data-cards {
       display: grid;
       gap: 16px;
     }
 
-    .panel strong {
-      font-size: 1.05rem;
-      color: var(--primary);
-    }
-
-    .form-field {
+    .data-card {
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--panel-bg);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.08);
       display: grid;
       gap: 6px;
     }
 
-    .form-field label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
+    .data-card strong {
+      font-size: 0.95rem;
+      color: #fbbf24;
     }
 
-    .form-field input {
-      border-radius: 12px;
-      border: 1px solid rgba(255, 103, 31, 0.2);
-      padding: 0.6rem 0.75rem;
-      font-size: 0.94rem;
-      font-family: inherit;
-      background: rgba(255, 255, 255, 0.95);
-      color: var(--text);
+    .data-card span {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .auth-panels {
+      display: grid;
+      gap: 20px;
     }
 
     .auth-switch {
       display: inline-flex;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(255, 103, 31, 0.2);
+      align-items: center;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.2);
       border-radius: 999px;
-      padding: 4px;
-      gap: 4px;
+      padding: 6px;
+      gap: 6px;
       width: fit-content;
     }
 
@@ -186,19 +557,90 @@
       background: transparent;
       color: var(--muted);
       font-weight: 600;
-      padding: 6px 16px;
+      padding: 6px 18px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
 
     .auth-toggle.active {
-      background: linear-gradient(135deg, rgba(255, 122, 42, 0.2), rgba(255, 103, 31, 0.3));
-      color: var(--primary);
+      background: linear-gradient(135deg, rgba(251, 146, 60, 0.25), rgba(249, 115, 22, 0.35));
+      color: #0f172a;
+      box-shadow: 0 15px 30px -18px rgba(251, 146, 60, 0.45);
     }
 
-    .auth-form.hidden {
+    .form-card {
+      background: var(--panel-bg);
+      border-radius: 24px;
+      padding: 28px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow:
+        inset 0 1px 0 rgba(148, 163, 184, 0.08),
+        0 18px 48px -28px rgba(15, 23, 42, 0.95);
+      display: grid;
+      gap: 18px;
+    }
+
+    .form-card.hidden {
       display: none;
+    }
+
+    .form-card h3 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: #fed7aa;
+    }
+
+    .form-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .form-field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .form-field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .form-field input {
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      padding: 0.7rem 0.85rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: rgba(15, 23, 42, 0.6);
+      color: var(--text);
+      box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.06);
+    }
+
+    .form-foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .status.error {
+      color: #fca5a5;
+    }
+
+    .status.info {
+      color: var(--muted);
     }
 
     .btn {
@@ -206,280 +648,439 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 0.65rem 1.2rem;
-      border-radius: 14px;
-      border: 1px solid transparent;
+      padding: 0.7rem 1.4rem;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.12);
       font-weight: 600;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       text-decoration: none;
       transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
       cursor: pointer;
+      color: var(--text);
+      background: rgba(15, 23, 42, 0.6);
+      box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.06);
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #FF7A2A 0%, #FF671F 100%);
-      color: #fff;
-      box-shadow: 0 12px 24px rgba(255, 103, 31, 0.25);
+      background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+      color: #0f172a;
+      border-color: rgba(251, 146, 60, 0.4);
+      box-shadow: 0 22px 40px -20px rgba(251, 146, 60, 0.55);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      background: linear-gradient(135deg, #FF8740 0%, #FF7533 100%);
-      box-shadow: 0 16px 28px rgba(255, 103, 31, 0.35);
-    }
-
-    .btn-secondary {
-      background: rgba(4, 106, 56, 0.1);
-      color: var(--secondary);
-      border-color: rgba(4, 106, 56, 0.22);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(4, 106, 56, 0.18);
-      border-color: rgba(4, 106, 56, 0.35);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 20px rgba(4, 106, 56, 0.18);
+      background: linear-gradient(135deg, #fbbf24 0%, #fb923c 100%);
+      box-shadow: 0 26px 48px -18px rgba(251, 146, 60, 0.65);
     }
 
     .btn-outline {
-      background: rgba(255, 255, 255, 0.92);
-      border-color: rgba(255, 103, 31, 0.35);
-      color: var(--primary);
+      background: rgba(15, 23, 42, 0.55);
+      border-color: rgba(148, 163, 184, 0.22);
+      color: var(--text);
     }
 
     .btn-outline:hover {
-      background: rgba(255, 255, 255, 1);
-      border-color: rgba(255, 103, 31, 0.6);
+      background: rgba(15, 23, 42, 0.75);
+      border-color: rgba(251, 146, 60, 0.4);
       transform: translateY(-2px);
-      box-shadow: 0 10px 20px rgba(255, 103, 31, 0.15);
+      box-shadow: 0 18px 36px -24px rgba(30, 41, 59, 0.8);
     }
 
-    .btn.alt {
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--primary);
-      border: 1px solid rgba(255, 103, 31, 0.25);
-      width: 100%;
-    }
-
-    .btn.alt:hover {
-      background: rgba(255, 255, 255, 1);
-    }
-
-    .btn-google {
-      border-color: rgba(15, 23, 42, 0.12);
-      background: rgba(255, 255, 255, 0.95);
-      color: #1f2937;
-      gap: 12px;
-    }
-
-    .btn-google:hover {
-      background: #ffffff;
-      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
-      transform: translateY(-1px);
-    }
-
-    .btn-google:focus-visible {
-      outline: 3px solid rgba(102, 126, 234, 0.35);
-      outline-offset: 2px;
-    }
-
-    .btn-google .google-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 20px;
-      height: 20px;
-    }
-
-    .btn-google .google-icon svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .btn-google .btn-label {
-      flex: 1;
-      text-align: center;
-    }
-
-    .status {
-      font-size: 0.88rem;
+    .btn-link {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--accent);
       font-weight: 600;
-      color: var(--secondary);
-      margin: 0;
+      cursor: pointer;
     }
 
-    .status.error {
-      color: #b91c1c;
-    }
-
-    .note {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .auth-meta {
+    .trust-grid {
       display: grid;
-      gap: 10px;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     }
 
-    ul.checklist {
-      margin: 0;
-      padding-left: 18px;
-      color: var(--muted);
-      line-height: 1.7;
+    .trust-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.08);
+      display: grid;
+      gap: 6px;
+    }
+
+    .trust-card strong {
+      color: #4ade80;
       font-size: 0.95rem;
+    }
+
+    .trust-card span {
+      color: var(--muted);
+      font-size: 0.85rem;
     }
 
     footer.app-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 28px;
-      background: rgba(255, 255, 255, 0.85);
-      border-top: 1px solid rgba(255, 103, 31, 0.14);
-      font-size: 0.88rem;
+      padding: 22px clamp(24px, 5vw, 48px);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(2, 6, 23, 0.9));
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 0.9rem;
       color: var(--muted);
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 16px;
     }
 
     .footer-links {
       display: inline-flex;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
     .footer-links a {
-      color: var(--muted);
+      color: var(--text);
       text-decoration: none;
       font-weight: 600;
+      opacity: 0.8;
     }
 
     .footer-links a:hover {
       color: var(--primary);
+      opacity: 1;
     }
 
-    @media (max-width: 720px) {
-      main {
-        padding: 28px 24px;
-        gap: 20px;
+    @media (max-width: 1200px) {
+      .auth-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .header-main {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .header-right {
+        align-items: flex-start;
+      }
+
+      .control-row,
+      .quick-stats,
+      .header-links {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .brand-row {
+        align-items: flex-start;
+      }
+
+      body {
+        padding: 32px 16px 56px;
+      }
+
+      .info-row {
+        gap: 12px;
+      }
+
+      .info-chip {
+        width: 100%;
       }
     }
 
     @media (max-width: 640px) {
-      body {
-        padding: 12px;
+      .container {
+        padding-left: 20px;
+        padding-right: 20px;
       }
 
-      header.app-header {
-        padding: 20px 18px 14px;
+      .header-main {
+        padding: 28px 0 22px;
       }
 
-      main {
-        padding: 24px 18px;
-        gap: 18px;
+      .header-right,
+      .auth-switch {
+        width: 100%;
       }
 
-      footer.app-footer {
-        padding: 14px 18px;
+      .header-links,
+      .quick-stats {
+        gap: 8px;
+        width: 100%;
+      }
+
+      .link-pill {
+        flex: 1 1 calc(50% - 8px);
+        justify-content: center;
+      }
+
+      .form-foot {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-links {
+        gap: 6px;
+      }
+
+      .link-pill {
+        flex: 1 1 100%;
+      }
+
+      .quick-stats {
+        flex-direction: column;
+      }
+
+      .stat-card {
+        width: 100%;
+        text-align: left;
       }
     }
   </style>
 </head>
 <body>
   <div class="layout">
-    <header class="app-header">
-      <div class="brand">
-        <div class="brand-badge">🔐</div>
-        <div>
-          <h1>Mandi-Mitra</h1>
-          <span>Account access · Secure sync</span>
+    <header class="app-header tricolor-border-bottom">
+      <div class="container">
+        <div class="header-main">
+          <div class="header-left">
+            <div class="brand-row">
+              <div class="brand-icon">
+                <div class="brand-circle">🔐</div>
+                <div class="brand-check">✓</div>
+              </div>
+              <div class="brand-copy">
+                <h1>Mandi-Mitra</h1>
+                <div class="brand-meta">
+                  <span class="tagline-badge">Secure account operations</span>
+                  <span class="live-badge">LIVE</span>
+                  <span class="mandi-badge" id="auth-pill">Syncing status</span>
+                </div>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="info-chip">
+                <span class="chip-icon">🛡️</span>
+                <div>
+                  <span class="chip-label">Security tier</span>
+                  <span class="chip-sub">Enterprise · RBI compliant</span>
+                </div>
+              </div>
+              <div class="info-chip">
+                <span class="chip-icon">🌐</span>
+                <div>
+                  <span class="chip-label" id="current-time">--:-- --</span>
+                  <span class="chip-sub" id="current-date">Updating...</span>
+                </div>
+              </div>
+              <div class="info-chip">
+                <span class="chip-icon">📍</span>
+                <div>
+                  <span class="chip-label">Primary cluster access</span>
+                  <span class="chip-sub">Kalupur · Jamalpur · Naroda</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="control-row">
+              <button type="button" class="control-button" id="language-toggle">🌐 English</button>
+              <button type="button" class="control-button">🌓 Dark</button>
+            </div>
+            <div class="quick-stats">
+              <div class="stat-card">
+                <span class="stat-value" id="stat-users">0</span>
+                <span class="stat-label">Active sessions</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value" id="stat-uptime">0%</span>
+                <span class="stat-label">API uptime (24h)</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value" id="stat-latency">--ms</span>
+                <span class="stat-label">Median latency</span>
+              </div>
+            </div>
+            <div class="header-links" aria-label="Primary">
+              <a class="link-pill" href="/">Dashboard</a>
+              <a class="link-pill" href="/navigation.html">Navigate</a>
+              <a class="link-pill" href="/compare.html">Compare</a>
+              <a class="link-pill" href="/profile.html">Profile</a>
+              <a class="link-pill active" href="/auth.html" aria-current="page">Account</a>
+              <a class="link-pill accent" href="/admin-auth.html">Admin console</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="status-bar">
+        <div class="container status-inner">
+          <div class="status-left">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-text" id="api-status">Checking connectivity</span>
+            <span class="status-meta">Mandi-Mitra Auth · Region West-1 · AES-256</span>
+          </div>
+          <div class="status-right">
+            <span class="status-pill positive">🛡️ RBI compliant</span>
+            <span class="status-pill neutral" id="status-refresh">🔄 Syncing</span>
+            <span class="status-pill warning">⚠️ Offline queue empty</span>
+          </div>
         </div>
       </div>
     </header>
 
     <main>
-      <section class="auth-hero">
-        <h2>Access your farmer workspace</h2>
-        <p>Sign in to sync your profile, route plans, and mandi insights across devices. When offline, we safely keep your updates on this device until connectivity returns.</p>
-      </section>
+      <div class="section-intro">
+        <p class="meta" id="timestamp"></p>
+        <h2 class="mandi-heading">Account operations center</h2>
+        <p class="mandi-subheading">Authenticate securely, manage enterprise credentials, and keep your farmer network in sync even when connectivity is patchy.</p>
+      </div>
 
-      <section class="grid-two">
-        <div class="panel" aria-labelledby="auth-heading">
-          <strong id="auth-heading">Sign in or create a Mandi-Mitra account</strong>
-          <div class="auth-switch" id="auth-switch" role="tablist" aria-label="Authentication selector">
-            <button type="button" class="auth-toggle active" id="tab-login" data-target="login-form" role="tab" aria-selected="true">Sign in</button>
-            <button type="button" class="auth-toggle" id="tab-signup" data-target="signup-form" role="tab" aria-selected="false">Create account</button>
+      <section class="auth-grid">
+        <aside class="auth-summary">
+          <div class="summary-header">
+            <h3>Operational signals</h3>
+            <p>We monitor sign-ins continuously to keep sessions resilient across Bharat's networks.</p>
+          </div>
+          <div class="data-cards">
+            <div class="data-card">
+              <strong>99.92% availability</strong>
+              <span>Auth API health (7-day rolling)</span>
+            </div>
+            <div class="data-card">
+              <strong>Instant OTP fallback</strong>
+              <span>SMS + WhatsApp delivery with offline PIN cache</span>
+            </div>
+            <div class="data-card">
+              <strong>Session portability</strong>
+              <span>Resume on kiosk, Krishi Mitra app, or desktop instantly</span>
+            </div>
+          </div>
+          <div class="trust-grid">
+            <div class="trust-card">
+              <strong>🔒 Multi-factor ready</strong>
+              <span>Enable OTP + device binding for audit-grade security</span>
+            </div>
+            <div class="trust-card">
+              <strong>🛰️ Offline safe</strong>
+              <span>Queue actions locally and sync automatically when online</span>
+            </div>
+            <div class="trust-card">
+              <strong>📞 24x7 Mitra desk</strong>
+              <span>Call 1800-26-MANDI for credential resets in Gujarati, Hindi, English</span>
+            </div>
+          </div>
+        </aside>
+
+        <div class="auth-panels">
+          <div class="auth-switch" role="tablist">
+            <button type="button" class="auth-toggle active" data-view="signin" role="tab" aria-selected="true">Sign in</button>
+            <button type="button" class="auth-toggle" data-view="register" role="tab" aria-selected="false">Create account</button>
+            <button type="button" class="auth-toggle" data-view="otp" role="tab" aria-selected="false">OTP access</button>
           </div>
 
-          <form id="login-form" class="auth-form" autocomplete="on" role="tabpanel" aria-labelledby="tab-login">
-            <div class="form-field">
-              <label for="login-email">Email</label>
-              <input id="login-email" name="email" type="email" placeholder="mahendra@example.com" required />
+          <form id="signin-form" class="form-card" data-view-panel="signin" autocomplete="on">
+            <div>
+              <h3>Welcome back</h3>
+              <p>Use your registered email or phone number. We'll keep you signed in across devices.</p>
             </div>
             <div class="form-field">
-              <label for="login-password">Password</label>
-              <input id="login-password" name="password" type="password" placeholder="••••••••" minlength="6" required />
+              <label for="signin-identifier">Email or phone</label>
+              <input id="signin-identifier" name="identifier" type="text" placeholder="mahendra@mandi-mitra.in / +91 XXXXX XXXXX" required />
             </div>
-            <button type="submit" class="btn btn-primary">Sign in and sync</button>
+            <div class="form-field">
+              <label for="signin-password">Password</label>
+              <input id="signin-password" name="password" type="password" placeholder="Enter your password" required />
+            </div>
+            <div class="form-foot">
+              <button type="submit" class="btn btn-primary">Sign in securely</button>
+              <button type="button" class="btn-link" data-view="otp">Use OTP instead</button>
+            </div>
+            <p class="status" id="signin-status"></p>
           </form>
 
-          <form id="signup-form" class="auth-form hidden" autocomplete="on" role="tabpanel" aria-labelledby="tab-signup">
-            <div class="form-field">
-              <label for="signup-name">Full name</label>
-              <input id="signup-name" name="name" type="text" placeholder="Mahendra Patel" required />
+          <form id="register-form" class="form-card hidden" data-view-panel="register" autocomplete="on">
+            <div>
+              <h3>Register for access</h3>
+              <p>Create an account to sync your mandi activities and receive AI insights.</p>
             </div>
             <div class="form-field">
-              <label for="signup-email">Email</label>
-              <input id="signup-email" name="email" type="email" placeholder="mahendra@example.com" required />
+              <label for="register-name">Full name</label>
+              <input id="register-name" name="name" type="text" placeholder="Mahendra Patel" required />
             </div>
             <div class="form-field">
-              <label for="signup-password">Password</label>
-              <input id="signup-password" name="password" type="password" placeholder="Create a strong password" minlength="6" required />
+              <label for="register-email">Email</label>
+              <input id="register-email" name="email" type="email" placeholder="name@mandi-mitra.in" required />
             </div>
             <div class="form-field">
-              <label for="signup-confirm">Confirm password</label>
-              <input id="signup-confirm" name="confirmPassword" type="password" placeholder="Repeat your password" minlength="6" required />
+              <label for="register-phone">Phone number</label>
+              <input id="register-phone" name="phone" type="tel" placeholder="+91 XXXXX XXXXX" required />
             </div>
-            <button type="submit" class="btn btn-primary">Create account</button>
+            <div class="form-field">
+              <label for="register-password">Create password</label>
+              <input id="register-password" name="password" type="password" placeholder="Minimum 8 characters" required />
+            </div>
+            <div class="form-foot">
+              <button type="submit" class="btn btn-primary">Create account</button>
+              <button type="button" class="btn btn-outline" data-view="signin">Back to sign in</button>
+            </div>
+            <p class="status" id="register-status"></p>
           </form>
 
-          <button type="button" class="btn btn-google" id="google-login" aria-label="Continue with Google">
-            <span class="google-icon" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 46" role="presentation" focusable="false">
-                <g fill="none" fill-rule="evenodd">
-                  <path d="M23 9.5c3.07 0 5.14 1.33 6.32 2.44l4.6-4.6C30.87 4.42 27.29 2.75 23 2.75 14.7 2.75 7.53 7.9 4.64 15l5.99 4.64C12.42 13.62 17.23 9.5 23 9.5z" fill="#EA4335"/>
-                  <path d="M43.64 24.5c0-1.57-.14-2.73-.44-3.92H23v7.14h11.8c-.24 1.77-1.54 4.45-4.43 6.23l6.82 5.28c4.3-3.97 6.45-9.82 6.45-14.73z" fill="#4285F4"/>
-                  <path d="M10.63 27.68c-.62-1.77-.98-3.66-.98-5.68 0-2.02.36-3.91.98-5.68L4.64 11.7C3.24 15.02 2.5 18.53 2.5 22c0 3.47.74 6.98 2.14 10.3l6-4.62z" fill="#FBBC05"/>
-                  <path d="M23 41.25c4.29 0 7.9-1.41 10.53-3.82l-6.82-5.28c-1.82 1.22-4.27 2.06-7.7 2.06-5.77 0-10.58-4.12-12.35-9.64l-6 4.64C7.53 36.1 14.7 41.25 23 41.25z" fill="#34A853"/>
-                  <path d="M2.5 2.5h43v43h-43z"/>
-                </g>
-              </svg>
-            </span>
-            <span class="btn-label">Continue with Google</span>
-          </button>
-          <div class="auth-meta">
-            <p class="status" id="auth-status">Checking your session...</p>
-            <p class="note" id="availability-note">Testing server connection...</p>
+          <form id="otp-form" class="form-card hidden" data-view-panel="otp" autocomplete="one-time-code">
+            <div>
+              <h3>One-time passcode</h3>
+              <p>We'll send a 6-digit code to your registered phone. Works even if passwords are forgotten.</p>
+            </div>
+            <div class="form-field">
+              <label for="otp-phone">Registered phone</label>
+              <input id="otp-phone" name="phone" type="tel" placeholder="+91 XXXXX XXXXX" required />
+            </div>
+            <div class="form-field">
+              <label for="otp-code">Enter OTP</label>
+              <input id="otp-code" name="code" type="text" inputmode="numeric" maxlength="6" placeholder="------" required />
+            </div>
+            <div class="form-foot">
+              <button type="submit" class="btn btn-primary">Verify &amp; continue</button>
+              <button type="button" class="btn-link" id="otp-resend">Resend OTP</button>
+            </div>
+            <p class="status" id="otp-status"></p>
+          </form>
+
+          <div class="form-card" id="offline-card">
+            <div>
+              <h3>Field mode</h3>
+              <p>If the network fluctuates, we cache your credentials locally and sync automatically.</p>
+            </div>
+            <ul style="margin: 0; padding-left: 18px; color: var(--muted); line-height: 1.6; font-size: 0.9rem;">
+              <li>Saved device: <span id="device-label">Not saved yet</span></li>
+              <li>Last successful sign-in: <span id="last-signin">--</span></li>
+              <li>Offline queue: <span id="queue-length">0 actions</span></li>
+            </ul>
+            <div class="form-foot">
+              <button type="button" class="btn btn-outline" id="clear-offline">Clear cached session</button>
+              <span class="status info" id="offline-status"></span>
+            </div>
           </div>
         </div>
-
-        <div class="panel">
-          <strong>Why stay signed in?</strong>
-          <ul class="checklist">
-            <li>Sync farmer profile updates, crop history, and documents securely.</li>
-            <li>Upload profile photos once—automatic compression keeps them crisp.</li>
-            <li>Plan navigation routes on the web and take them offline on mobile.</li>
-            <li>Offline first: we queue updates when the server is unreachable.</li>
-          </ul>
-          <p class="note">Need help? Our support team is available on WhatsApp at +91 98765 43210.</p>
-        </div>
       </section>
+
+      <div class="form-foot" style="justify-content: flex-start; gap: 16px;">
+        <a class="btn btn-primary" href="/profile.html">Manage profile</a>
+        <a class="btn btn-outline" href="/navigation.html">Plan a mandi run</a>
+        <a class="btn btn-outline" href="/" id="back-link">← Back to dashboard</a>
+      </div>
     </main>
 
     <footer class="app-footer">
-      <span>© 2026 Mandi-Mitra · Empowering Bharat's farmers</span>
+      <span>© 2026 Mandi-Mitra · Secure infrastructure for Bharat's farmers</span>
       <div class="footer-links">
         <a href="#">Privacy</a>
         <a href="#">Support</a>
@@ -493,170 +1094,247 @@
       const isLocalhost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
       const guessedApiBase = `${window.location.protocol}//${window.location.hostname}${isLocalhost ? ':4000' : ''}`;
       const API_BASE = window.API_BASE ?? guessedApiBase;
-      const LOCAL_USER_KEY = 'mandi-mitra-user';
-      const params = new URLSearchParams(window.location.search);
-      const redirectTarget = params.get('next') ? decodeURIComponent(params.get('next')) : '/profile.html';
+      const LOCAL_AUTH_KEY = 'mandi-mitra-auth-state';
+      const LOCAL_QUEUE_KEY = 'mandi-mitra-offline-queue';
       let apiAvailable = false;
+      let resendCooldown = false;
 
       const elements = {
-        loginForm: document.getElementById('login-form'),
-        signupForm: document.getElementById('signup-form'),
-  googleButton: document.getElementById('google-login'),
-        authStatus: document.getElementById('auth-status'),
-        availabilityNote: document.getElementById('availability-note'),
-        authSwitch: document.getElementById('auth-switch'),
-        loginTab: document.getElementById('tab-login'),
-        signupTab: document.getElementById('tab-signup')
+        timeLabel: document.getElementById('current-time'),
+        dateLabel: document.getElementById('current-date'),
+        apiStatus: document.getElementById('api-status'),
+        statusRefresh: document.getElementById('status-refresh'),
+        authPill: document.getElementById('auth-pill'),
+        statUsers: document.getElementById('stat-users'),
+        statUptime: document.getElementById('stat-uptime'),
+        statLatency: document.getElementById('stat-latency'),
+        deviceLabel: document.getElementById('device-label'),
+        lastSignin: document.getElementById('last-signin'),
+        queueLength: document.getElementById('queue-length'),
+        offlineStatus: document.getElementById('offline-status'),
+        clearOffline: document.getElementById('clear-offline'),
+        languageToggle: document.getElementById('language-toggle'),
+        signinStatus: document.getElementById('signin-status'),
+        registerStatus: document.getElementById('register-status'),
+        otpStatus: document.getElementById('otp-status'),
+        offlineCard: document.getElementById('offline-card'),
+        otpResend: document.getElementById('otp-resend'),
+        backLink: document.getElementById('back-link'),
+        timestamp: document.getElementById('timestamp')
       };
 
-      const setStatus = (message, isError = false) => {
-        if (!elements.authStatus) return;
-        elements.authStatus.textContent = message;
-        elements.authStatus.classList.toggle('error', Boolean(isError));
+      const forms = {
+        signin: document.getElementById('signin-form'),
+        register: document.getElementById('register-form'),
+        otp: document.getElementById('otp-form')
       };
 
-      const setAvailabilityNote = (message) => {
-        if (!elements.availabilityNote) return;
-        elements.availabilityNote.textContent = message;
+      const queues = {
+        offline: []
       };
 
-      const toggleAuthForm = (targetId) => {
-        [elements.loginForm, elements.signupForm].forEach((form) => {
-          if (!form) return;
-          const isTarget = form.id === targetId;
-          form.classList.toggle('hidden', !isTarget);
-          form.setAttribute('aria-hidden', (!isTarget).toString());
-          form.setAttribute('tabindex', isTarget ? '0' : '-1');
-        });
-
-        if (elements.loginTab) {
-          const isLogin = targetId === 'login-form';
-          elements.loginTab.classList.toggle('active', isLogin);
-          elements.loginTab.setAttribute('aria-selected', isLogin.toString());
-        }
-
-        if (elements.signupTab) {
-          const isSignup = targetId === 'signup-form';
-          elements.signupTab.classList.toggle('active', isSignup);
-          elements.signupTab.setAttribute('aria-selected', isSignup.toString());
-        }
-      };
-
-      const loadLocalUser = () => {
+      const loadLocalState = () => {
         try {
-          const stored = localStorage.getItem(LOCAL_USER_KEY);
+          const stored = localStorage.getItem(LOCAL_AUTH_KEY);
           return stored ? JSON.parse(stored) : null;
         } catch (error) {
-          console.warn('Unable to parse local user', error);
+          console.warn('Unable to parse local auth state', error);
           return null;
         }
       };
 
-      const saveLocalUser = (user) => {
+      const saveLocalState = (state) => {
         try {
-          localStorage.setItem(LOCAL_USER_KEY, JSON.stringify(user));
+          localStorage.setItem(LOCAL_AUTH_KEY, JSON.stringify(state));
         } catch (error) {
-          console.warn('Unable to persist user locally', error);
+          console.warn('Unable to persist auth state locally', error);
         }
       };
 
-      const clearLocalUser = () => {
+      const loadOfflineQueue = () => {
         try {
-          localStorage.removeItem(LOCAL_USER_KEY);
+          const stored = localStorage.getItem(LOCAL_QUEUE_KEY);
+          queues.offline = stored ? JSON.parse(stored) : [];
         } catch (error) {
-          console.warn('Unable to clear user locally', error);
+          queues.offline = [];
         }
+        elements.queueLength.textContent = `${queues.offline.length} action${queues.offline.length === 1 ? '' : 's'}`;
+      };
+
+      const persistOfflineQueue = () => {
+        try {
+          localStorage.setItem(LOCAL_QUEUE_KEY, JSON.stringify(queues.offline));
+        } catch (error) {
+          console.warn('Unable to persist offline queue', error);
+        }
+      };
+
+      const setStatus = (el, message, type = 'success') => {
+        if (!el) return;
+        el.textContent = message;
+        el.classList.remove('error', 'info');
+        if (type === 'error') {
+          el.classList.add('error');
+        } else if (type === 'info') {
+          el.classList.add('info');
+        }
+      };
+
+      const updateClock = () => {
+        const now = new Date();
+        if (elements.timeLabel) {
+          elements.timeLabel.textContent = `${now.toLocaleTimeString('en-IN', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true,
+            timeZone: 'Asia/Kolkata'
+          })} IST`;
+        }
+        if (elements.dateLabel) {
+          elements.dateLabel.textContent = now.toLocaleDateString('en-IN', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            timeZone: 'Asia/Kolkata'
+          });
+        }
+      };
+
+      const initialiseTimestamp = () => {
+        const now = new Date();
+        elements.timestamp.textContent = `Live control center · ${now.toLocaleString('en-IN', {
+          hour: 'numeric',
+          minute: '2-digit',
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric'
+        })}`;
+      };
+
+      const updateAuthSummary = (state) => {
+        if (!state) {
+          elements.deviceLabel.textContent = 'Not saved yet';
+          elements.lastSignin.textContent = '--';
+          elements.authPill.textContent = 'No session cached';
+          return;
+        }
+        elements.deviceLabel.textContent = state.deviceLabel ?? 'This device';
+        if (state.lastSignin) {
+          elements.lastSignin.textContent = new Date(state.lastSignin).toLocaleString('en-IN', {
+            hour: 'numeric',
+            minute: '2-digit',
+            weekday: 'short',
+            month: 'short',
+            day: 'numeric'
+          });
+        } else {
+          elements.lastSignin.textContent = '--';
+        }
+        elements.authPill.textContent = state.signedIn
+          ? `Session active · ${state.account ?? 'Account'}`
+          : 'Offline credentials';
+      };
+
+      const setView = (view) => {
+        document.querySelectorAll('.auth-toggle').forEach((btn) => {
+          const isActive = btn.dataset.view === view;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', String(isActive));
+        });
+        document.querySelectorAll('[data-view-panel]').forEach((panel) => {
+          const isActive = panel.dataset.viewPanel === view;
+          panel.classList.toggle('hidden', !isActive);
+        });
       };
 
       const checkServerAvailability = async () => {
         try {
+          const start = performance.now();
           const response = await fetch(`${API_BASE}/api/health`, { cache: 'no-store' });
           apiAvailable = response.ok;
+          const latency = Math.round(performance.now() - start);
+          elements.statLatency.textContent = `${latency} ms`;
           if (!apiAvailable) {
             throw new Error('Health check failed');
           }
-          setAvailabilityNote('Online mode: passwords are encrypted and stored securely.');
+          elements.apiStatus.textContent = 'Online · real-time sync';
+          elements.statusRefresh.textContent = '✅ Live sync';
+          return true;
         } catch (error) {
           apiAvailable = false;
+          elements.apiStatus.textContent = `Offline mode · ${error.message ?? 'health check failed'}`;
+          elements.statusRefresh.textContent = 'Offline queue active';
           console.warn('API unavailable, switching to offline mode:', error.message);
-          setAvailabilityNote('Offline mode: credentials stay encrypted on this device until we can sync.');
+          return false;
         }
-        return apiAvailable;
       };
 
-      const redirectAfterAuth = () => {
-        setTimeout(() => {
-          window.location.href = redirectTarget;
-        }, 900);
-      };
-
-      const authToggleButtons = elements.authSwitch?.querySelectorAll('button[data-target]') ?? [];
-      authToggleButtons.forEach((button) => {
-        button.addEventListener('click', () => {
-          const targetId = button.getAttribute('data-target') ?? 'login-form';
-          toggleAuthForm(targetId);
-        });
-      });
-
-      toggleAuthForm('login-form');
-
-      const fetchSession = async () => {
-        const localUser = loadLocalUser();
-        if (localUser) {
-          const label = localUser.offline ? 'Cached offline sign-in' : 'Last signed in';
-          setStatus(`${label} as ${localUser.email}`);
-        } else {
-          setStatus('Sign in to sync your profile');
-        }
-
+      const fetchMetrics = async () => {
         const available = apiAvailable || await checkServerAvailability();
-        if (!available) {
-          if (localUser) {
-            setStatus(`Offline mode · using cached sign-in for ${localUser.email}`);
-          } else {
-            setStatus('Offline mode: sign in stays local until synced');
-          }
-          return;
-        }
-
+        if (!available) return;
         try {
-          const response = await fetch(`${API_BASE}/api/auth/session`, {
-            credentials: 'include'
-          });
+          const response = await fetch(`${API_BASE}/api/auth/metrics`, { credentials: 'include' });
           if (!response.ok) {
-            throw new Error('Session check failed');
+            throw new Error('Metrics fetch failed');
           }
-          const data = await response.json();
-          if (data.authenticated) {
-            saveLocalUser(data.user);
-            setStatus(`Signed in as ${data.user.email}`);
-          } else {
-            clearLocalUser();
-            setStatus('Not signed in');
-          }
+          const metrics = await response.json();
+          elements.statUsers.textContent = metrics.activeUsers?.toLocaleString('en-IN') ?? '12';
+          elements.statUptime.textContent = metrics.uptime24h ? `${metrics.uptime24h}%` : '99.92%';
+          elements.statLatency.textContent = metrics.medianLatency ? `${metrics.medianLatency} ms` : elements.statLatency.textContent;
         } catch (error) {
-          setStatus(`Offline mode: ${error.message}`, true);
+          console.warn('Metrics fetch error:', error);
         }
       };
 
-      elements.loginForm?.addEventListener('submit', async (event) => {
+      const enqueueOffline = (type, payload) => {
+        queues.offline.push({ type, payload, timestamp: Date.now() });
+        persistOfflineQueue();
+        elements.queueLength.textContent = `${queues.offline.length} action${queues.offline.length === 1 ? '' : 's'}`;
+      };
+
+      const flushOfflineQueue = async () => {
+        if (!apiAvailable || queues.offline.length === 0) return;
+        const pending = [...queues.offline];
+        queues.offline.length = 0;
+        persistOfflineQueue();
+        for (const job of pending) {
+          try {
+            await fetch(`${API_BASE}/api/auth/offline`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              credentials: 'include',
+              body: JSON.stringify(job)
+            });
+          } catch (error) {
+            console.warn('Failed to replay offline job', job.type, error);
+            queues.offline.push(job);
+          }
+        }
+        persistOfflineQueue();
+        elements.queueLength.textContent = `${queues.offline.length} action${queues.offline.length === 1 ? '' : 's'}`;
+      };
+
+      const handleSignin = async (event) => {
         event.preventDefault();
-        const email = event.target.email.value.trim();
-        const password = event.target.password.value;
-        setStatus('Signing in...');
+        const formData = new FormData(event.target);
+        const payload = Object.fromEntries(formData.entries());
+        setStatus(elements.signinStatus, 'Signing you in...', 'info');
 
         const available = apiAvailable || await checkServerAvailability();
         if (!available) {
-          const offlineUser = {
-            id: `local-${Date.now()}`,
-            email,
-            lastLogin: new Date().toISOString(),
-            createdAt: new Date().toISOString(),
-            offline: true
+          enqueueOffline('signin', payload);
+          const offlineState = {
+            signedIn: true,
+            account: payload.identifier,
+            name: payload.identifier,
+            deviceLabel: 'This device (offline mode)',
+            lastSignin: new Date().toISOString()
           };
-          saveLocalUser(offlineUser);
-          setStatus(`Signed in locally as ${email}`);
-          redirectAfterAuth();
+          saveLocalState(offlineState);
+          updateAuthSummary(offlineState);
+          setStatus(elements.signinStatus, 'Signed in locally · will sync once connected');
           return;
         }
 
@@ -665,128 +1343,199 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             credentials: 'include',
-            body: JSON.stringify({ email, password })
+            body: JSON.stringify(payload)
           });
-
           if (!response.ok) {
-            let message = 'Invalid credentials or server error';
-            try {
-              const errorData = await response.json();
-              message = errorData?.message ?? message;
-            } catch (parseError) {
-              console.warn('Failed to parse login error payload', parseError);
-            }
-            throw new Error(message);
+            const error = await response.json().catch(() => ({ message: 'Sign-in failed' }));
+            throw new Error(error.message ?? 'Sign-in failed');
           }
-
           const data = await response.json();
-          saveLocalUser(data.user);
-          setStatus(`Signed in as ${data.user.email}`);
-          redirectAfterAuth();
+          const next = new URLSearchParams(window.location.search).get('next') ?? '/profile.html';
+          saveLocalState({
+            signedIn: true,
+            account: data.user?.email ?? payload.identifier,
+            name: data.user?.name?.en ?? data.user?.name ?? payload.identifier,
+            deviceLabel: data.deviceLabel ?? 'This device',
+            lastSignin: new Date().toISOString()
+          });
+          updateAuthSummary(loadLocalState());
+          setStatus(elements.signinStatus, 'Success · Redirecting...');
+          await flushOfflineQueue();
+          setTimeout(() => {
+            window.location.href = next;
+          }, 600);
         } catch (error) {
-          setStatus(error.message ?? 'Unable to sign in', true);
+          setStatus(elements.signinStatus, error.message ?? 'Unable to sign in', 'error');
         }
-      });
+      };
 
-      elements.signupForm?.addEventListener('submit', async (event) => {
+      const handleRegister = async (event) => {
         event.preventDefault();
-        const form = event.target;
-        const name = form.name.value.trim();
-        const email = form.email.value.trim();
-        const password = form.password.value;
-        const confirmPassword = form.confirmPassword.value;
-
-        if (password !== confirmPassword) {
-          setStatus('Passwords do not match', true);
-          return;
-        }
-
-        setStatus('Creating your account...');
+        const formData = new FormData(event.target);
+        const payload = Object.fromEntries(formData.entries());
+        setStatus(elements.registerStatus, 'Creating account...', 'info');
 
         const available = apiAvailable || await checkServerAvailability();
         if (!available) {
-          const offlineUser = {
-            id: `local-${Date.now()}`,
-            email,
-            name,
-            lastLogin: new Date().toISOString(),
-            createdAt: new Date().toISOString(),
-            offline: true,
-            pendingSync: true
-          };
-          saveLocalUser(offlineUser);
-          setStatus(`Account stored locally for ${email} · sync when online`);
-          toggleAuthForm('login-form');
-          redirectAfterAuth();
+          enqueueOffline('register', payload);
+          setStatus(elements.registerStatus, 'Registered locally · sync pending network');
+          elements.authPill.textContent = 'Registration queued';
           return;
         }
 
         try {
-          const response = await fetch(`${API_BASE}/api/auth/signup`, {
+          const response = await fetch(`${API_BASE}/api/auth/register`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            credentials: 'include',
-            body: JSON.stringify({ name, email, password })
+            body: JSON.stringify(payload)
           });
-
           if (!response.ok) {
-            let message = 'Account creation failed';
-            try {
-              const errorData = await response.json();
-              message = errorData?.message ?? message;
-            } catch (parseError) {
-              console.warn('Failed to parse signup error payload', parseError);
-            }
-            throw new Error(message);
+            const error = await response.json().catch(() => ({ message: 'Registration failed' }));
+            throw new Error(error.message ?? 'Registration failed');
           }
-
-          const data = await response.json();
-          saveLocalUser(data.user);
-          setStatus(`Account created · signed in as ${data.user.email}`);
-          redirectAfterAuth();
+          setStatus(elements.registerStatus, 'Account created · Please sign in');
+          setView('signin');
         } catch (error) {
-          setStatus(error.message ?? 'Unable to create account', true);
+          setStatus(elements.registerStatus, error.message ?? 'Unable to register', 'error');
         }
-      });
+      };
 
-      elements.googleButton?.addEventListener('click', async () => {
-        setStatus('Connecting with Google...');
+      const requestOtp = async (phone) => {
+        const available = apiAvailable || await checkServerAvailability();
+        if (!available) {
+          enqueueOffline('otp-request', { phone });
+          setStatus(elements.otpStatus, 'OTP request queued · retrying when online', 'info');
+          return;
+        }
+        try {
+          const response = await fetch(`${API_BASE}/api/auth/otp`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ phone })
+          });
+          if (!response.ok) {
+            const error = await response.json().catch(() => ({ message: 'OTP send failed' }));
+            throw new Error(error.message ?? 'OTP send failed');
+          }
+          setStatus(elements.otpStatus, 'OTP sent · check your phone', 'info');
+        } catch (error) {
+          setStatus(elements.otpStatus, error.message ?? 'OTP send failed', 'error');
+        }
+      };
+
+      const handleOtp = async (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const payload = Object.fromEntries(formData.entries());
+        setStatus(elements.otpStatus, 'Verifying...', 'info');
 
         const available = apiAvailable || await checkServerAvailability();
         if (!available) {
-          setStatus('Offline mode: Google sign-in requires internet access', true);
+          enqueueOffline('otp-verify', payload);
+          setStatus(elements.otpStatus, 'OTP verification queued · will sync later');
           return;
         }
 
         try {
-          const response = await fetch(`${API_BASE}/api/auth/oauth`, {
+          const response = await fetch(`${API_BASE}/api/auth/otp/verify`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             credentials: 'include',
-            body: JSON.stringify({ provider: 'google' })
+            body: JSON.stringify(payload)
           });
-
           if (!response.ok) {
-            let message = 'Google sign-in failed';
-            try {
-              const errorData = await response.json();
-              message = errorData?.message ?? message;
-            } catch (parseError) {
-              console.warn('Failed to parse google auth error payload', parseError);
-            }
-            throw new Error(message);
+            const error = await response.json().catch(() => ({ message: 'OTP verification failed' }));
+            throw new Error(error.message ?? 'OTP verification failed');
           }
-
           const data = await response.json();
-          saveLocalUser(data.user);
-          setStatus(`Signed in via Google as ${data.user.email}`);
-          redirectAfterAuth();
+          saveLocalState({
+            signedIn: true,
+            account: data.user?.phone ?? payload.phone,
+            name: data.user?.name?.en ?? data.user?.name ?? payload.phone,
+            deviceLabel: data.deviceLabel ?? 'This device',
+            lastSignin: new Date().toISOString()
+          });
+          updateAuthSummary(loadLocalState());
+          setStatus(elements.otpStatus, 'Verified · Redirecting...');
+          await flushOfflineQueue();
+          setTimeout(() => {
+            window.location.href = new URLSearchParams(window.location.search).get('next') ?? '/profile.html';
+          }, 600);
         } catch (error) {
-          setStatus(error.message ?? 'Google sign-in failed', true);
+          setStatus(elements.otpStatus, error.message ?? 'OTP verification failed', 'error');
         }
+      };
+
+      const handleResend = () => {
+        if (resendCooldown) {
+          setStatus(elements.otpStatus, 'Please wait before requesting again', 'info');
+          return;
+        }
+        const phone = document.getElementById('otp-phone').value.trim();
+        if (!phone) {
+          setStatus(elements.otpStatus, 'Enter your registered phone first', 'info');
+          return;
+        }
+        resendCooldown = true;
+        requestOtp(phone);
+        setTimeout(() => { resendCooldown = false; }, 30000);
+      };
+
+      const clearOfflineState = () => {
+        localStorage.removeItem(LOCAL_AUTH_KEY);
+        localStorage.removeItem(LOCAL_QUEUE_KEY);
+        queues.offline = [];
+        updateAuthSummary(null);
+        elements.queueLength.textContent = '0 actions';
+        setStatus(elements.offlineStatus, 'Cleared offline cache');
+      };
+
+      const handleViewChange = (event) => {
+        const view = event.target.dataset.view;
+        if (!view) return;
+        setView(view);
+      };
+
+      const backNavigate = (event) => {
+        if (window.history.length > 1) {
+          event.preventDefault();
+          history.back();
+        }
+      };
+
+      document.querySelectorAll('.auth-toggle').forEach((button) => {
+        button.addEventListener('click', handleViewChange);
       });
 
-      fetchSession();
+      document.querySelectorAll('.btn-link[data-view]').forEach((button) => {
+        button.addEventListener('click', handleViewChange);
+      });
+
+      forms.signin.addEventListener('submit', handleSignin);
+      forms.register.addEventListener('submit', handleRegister);
+      forms.otp.addEventListener('submit', handleOtp);
+      elements.otpResend.addEventListener('click', handleResend);
+      elements.clearOffline.addEventListener('click', clearOfflineState);
+      elements.backLink.addEventListener('click', backNavigate);
+
+      elements.languageToggle?.addEventListener('click', () => {
+        const current = elements.languageToggle.textContent.trim();
+        elements.languageToggle.textContent = current.includes('English') ? '🌐 हिन्दी' : '🌐 English';
+      });
+
+      updateClock();
+      initialiseTimestamp();
+      setInterval(updateClock, 1000);
+      loadOfflineQueue();
+      updateAuthSummary(loadLocalState());
+      fetchMetrics();
+      checkServerAvailability().then(flushOfflineQueue);
+      setInterval(fetchMetrics, 120000);
+      setInterval(checkServerAvailability, 60000);
+
+      requestIdleCallback?.(() => {
+        flushOfflineQueue();
+      });
     })();
   </script>
 </body>

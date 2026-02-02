@@ -4,41 +4,76 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mandi-Mitra · Farmer Profile</title>
+  <script src="/scripts/identity.js" defer></script>
+  <script>
+    (function enforceAuth() {
+      var AUTH_KEY = 'mandi-mitra-auth-state';
+      var shouldRedirect = false;
+
+      try {
+        var stored = window.localStorage.getItem(AUTH_KEY);
+        if (!stored) {
+          shouldRedirect = true;
+        } else {
+          var parsed = JSON.parse(stored);
+          if (!parsed || !parsed.signedIn) {
+            shouldRedirect = true;
+          }
+        }
+      } catch (error) {
+        console.warn('Auth check failed, redirecting to login', error);
+        shouldRedirect = true;
+      }
+
+      if (shouldRedirect) {
+        var next = encodeURIComponent(window.location.pathname + window.location.search + window.location.hash);
+        window.location.replace('/auth.html?next=' + next);
+      }
+    })();
+  </script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
     :root {
-      color-scheme: light;
+      color-scheme: dark;
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --primary: #FF671F;
-      --secondary: #046A38;
-      --accent: #667eea;
-      --surface: rgba(255, 255, 255, 0.75);
-      --card-bg: rgba(255, 255, 255, 0.94);
-      --text: #1f2937;
-      --muted: #64748b;
-      --border: rgba(255, 103, 31, 0.18);
+      --bg-base: #020617;
+      --bg-surface: rgba(15, 23, 42, 0.82);
+      --card-bg: rgba(15, 23, 42, 0.86);
+      --surface: rgba(15, 23, 42, 0.75);
+      --primary: #fb923c;
+      --secondary: #4ade80;
+      --accent: #38bdf8;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.22);
+      --glow: rgba(251, 146, 60, 0.25);
     }
 
     body {
       margin: 0;
       min-height: 100vh;
-      background: linear-gradient(135deg, #f0f9ff 0%, #fffaf0 45%, #f0fdf4 100%);
+      background:
+        radial-gradient(circle at 10% 5%, rgba(251, 191, 36, 0.18), transparent 55%),
+        radial-gradient(circle at 90% 95%, rgba(34, 197, 94, 0.18), transparent 60%),
+        linear-gradient(180deg, rgba(2, 6, 23, 1) 0%, rgba(15, 23, 42, 1) 40%, rgba(2, 6, 23, 1) 100%);
       color: var(--text);
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      padding: 24px;
+      padding: 48px 24px 72px;
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
 
     .layout {
-      width: min(1040px, 100%);
-      backdrop-filter: blur(18px);
-      background: var(--card-bg);
-      border-radius: 28px;
+      width: min(1600px, 100%);
+      backdrop-filter: blur(24px);
+      background: var(--bg-surface);
+      border-radius: 32px;
       border: 1px solid var(--border);
-      box-shadow: 0 30px 60px -24px rgba(15, 23, 42, 0.35);
+      box-shadow:
+        0 40px 80px -40px rgba(15, 23, 42, 0.95),
+        inset 0 1px 0 rgba(148, 163, 184, 0.08);
       overflow: hidden;
       position: relative;
     }
@@ -48,56 +83,506 @@
       position: absolute;
       inset: 0 0 auto;
       height: 5px;
-      background: linear-gradient(90deg, #FF671F 0%, #FFFFFF 50%, #046A38 100%);
+      background: linear-gradient(90deg, #fb923c 0%, #f8fafc 45%, #4ade80 100%);
     }
 
     .layout::after {
       content: '';
       position: absolute;
-      left: 24px;
-      right: 24px;
-      bottom: -20px;
-      height: 55px;
-      border-radius: 24px;
-      background: radial-gradient(ellipse at center, rgba(255, 103, 31, 0.15), transparent 65%);
+      left: 48px;
+      right: 48px;
+      bottom: -28px;
+      height: 60px;
+      border-radius: 32px;
+      background: radial-gradient(ellipse at center, rgba(251, 146, 60, 0.18), transparent 70%);
       pointer-events: none;
     }
 
+    .container {
+      width: min(1400px, 100%);
+      margin: 0 auto;
+      padding-left: clamp(24px, 6vw, 64px);
+      padding-right: clamp(24px, 6vw, 64px);
+    }
+
+    .tricolor-border-bottom {
+      border-bottom: 4px solid;
+      border-image: linear-gradient(90deg, #fb923c 0%, #f8fafc 50%, #4ade80 100%) 1;
+    }
+
     header.app-header {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.88));
+    }
+
+    .header-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: clamp(24px, 4vw, 48px);
+      padding: clamp(28px, 6vw, 40px) 0 clamp(24px, 4vw, 32px);
+    }
+
+    .header-left {
+      flex: 1 1 55%;
+      min-width: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 3vw, 28px);
+    }
+
+    .brand-icon {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .brand-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fb923c 0%, #fee2b7 50%, #4ade80 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      color: #0f172a;
+      box-shadow: 0 20px 40px -18px rgba(251, 146, 60, 0.55);
+    }
+
+    .brand-check {
+      position: absolute;
+      bottom: -6px;
+      right: -6px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #4ade80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: #052e16;
+      box-shadow: 0 0 0 4px rgba(15, 23, 42, 1);
+    }
+
+    .brand-copy h1 {
+      margin: 0;
+      font-size: clamp(2rem, 3vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fed7aa;
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .tagline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      background: rgba(251, 146, 60, 0.18);
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1px rgba(251, 146, 60, 0.22);
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(74, 222, 128, 0.2);
+      color: #bbf7d0;
+      box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.3);
+    }
+
+    .mandi-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      background: rgba(56, 189, 248, 0.18);
+      color: #38bdf8;
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .info-chip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.08);
+    }
+
+    .chip-icon {
+      font-size: 1.2rem;
+    }
+
+    .chip-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .chip-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .header-right {
+      flex: 1 1 40%;
+      min-width: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: flex-end;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: flex-end;
+    }
+
+    .control-button {
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.06);
+      cursor: pointer;
+    }
+
+    .control-button:hover {
+      background: rgba(251, 146, 60, 0.18);
+      border-color: rgba(251, 146, 60, 0.32);
+    }
+
+    .quick-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: flex-end;
+    }
+
+    .stat-card {
+      min-width: 132px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(15, 23, 42, 0.65);
+      box-shadow:
+        inset 0 1px 0 rgba(148, 163, 184, 0.08),
+        0 20px 40px -30px rgba(15, 23, 42, 0.9);
+      text-align: right;
+    }
+
+    .stat-value {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    .stat-card:nth-child(2) .stat-value {
+      color: var(--primary);
+    }
+
+    .stat-card:nth-child(3) .stat-value {
+      color: #38bdf8;
+    }
+
+    .stat-label {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .header-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      color: var(--muted);
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .link-pill:hover {
+      background: rgba(251, 146, 60, 0.16);
+      color: var(--text);
+      border-color: rgba(251, 146, 60, 0.24);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px -12px var(--glow);
+    }
+
+    .link-pill.active {
+      background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+      color: #020617;
+      border-color: transparent;
+      box-shadow: 0 20px 38px -18px var(--glow);
+    }
+
+    .link-pill.accent {
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .status-bar {
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      background: linear-gradient(90deg, rgba(34, 197, 94, 0.12), rgba(234, 179, 8, 0.12), rgba(248, 113, 113, 0.12));
+    }
+
+    .status-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 28px 36px 20px;
-      border-bottom: 1px solid rgba(255, 103, 31, 0.15);
-      background: rgba(255, 255, 255, 0.72);
+      gap: 16px;
+      padding: 14px 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
+    .status-left {
+      display: inline-flex;
       align-items: center;
       gap: 12px;
     }
 
-    .brand-badge {
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #4ade80;
+      box-shadow: 0 0 0 6px rgba(74, 222, 128, 0.18);
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.15);
+        opacity: 0.75;
+      }
+    }
+
+    .status-text {
+      font-weight: 600;
+      color: #bbf7d0;
+    }
+
+    .status-meta {
+      opacity: 0.85;
+    }
+
+    .status-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: var(--text);
+    }
+
+    .status-pill.positive {
+      color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.35);
+    }
+
+    .status-pill.neutral {
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .status-pill.warning {
+      color: #fb923c;
+      border-color: rgba(251, 146, 60, 0.35);
+    }
+
+    main {
+      width: min(1400px, 100%);
+      margin: 0 auto;
+      padding: 48px clamp(24px, 6vw, 64px) 40px;
+      display: grid;
+      gap: 32px;
+    }
+
+    .section-intro {
+      display: grid;
+      gap: 8px;
+    }
+
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .mandi-heading {
+      margin: 6px 0 4px;
+      font-size: 2.2rem;
+      color: #fed7aa;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .mandi-subheading {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .profile-overview {
+      display: grid;
+      gap: 28px;
+      grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .profile-card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 32px 28px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow:
+        inset 0 1px 0 rgba(148, 163, 184, 0.08),
+        0 25px 60px -45px rgba(30, 41, 59, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .profile-avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 36px;
       display: grid;
       place-items: center;
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #FF671F 0%, #FFFFFF 45%, #046A38 100%);
-      color: white;
-      font-size: 1.4rem;
+      font-size: 72px;
+      background: linear-gradient(135deg, #fb923c 0%, #fee2b7 45%, #4ade80 100%);
+      color: #0f172a;
+      box-shadow: 0 30px 60px -30px rgba(251, 146, 60, 0.65);
+      overflow: hidden;
     }
 
-    .brand h1 {
+    .profile-verified {
       margin: 0;
-      font-size: 1.55rem;
-      color: var(--primary);
+      font-size: 0.9rem;
+      color: var(--muted);
     }
 
-    .brand span {
-      display: block;
-      font-size: 0.9rem;
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: var(--text);
+    }
+
+    .profile-summary {
+      background: rgba(15, 23, 42, 0.65);
+      border-radius: 28px;
+      padding: 32px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow:
+        inset 0 1px 0 rgba(148, 163, 184, 0.08),
+        0 30px 70px -50px rgba(15, 23, 42, 0.95);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .profile-name {
+      margin: 0;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #fed7aa;
+      letter-spacing: -0.01em;
+    }
+
+    .profile-location {
+      margin: 0;
+      font-size: 1.05rem;
       color: var(--muted);
     }
 
@@ -105,138 +590,102 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(4, 106, 56, 0.15);
-      color: var(--secondary);
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.85rem;
-    }
-
-    main {
-      padding: 40px 36px 32px;
-      display: grid;
-      gap: 28px;
-    }
-
-    .profile-header {
-      display: grid;
-      gap: 24px;
-      grid-template-columns: minmax(240px, 1fr) 2fr;
-      align-items: center;
-    }
-
-    .avatar-card {
-      display: grid;
-      place-items: center;
-      padding: 28px;
-      background: var(--surface);
-      border-radius: 24px;
-      border: 1px solid rgba(255, 103, 31, 0.12);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
-    }
-
-    .avatar {
-      width: 140px;
-      height: 140px;
-      border-radius: 32px;
-      display: grid;
-      place-items: center;
-      font-size: 72px;
-      background: linear-gradient(135deg, #FF671F 0%, #FFFFFF 45%, #046A38 100%);
-      color: #fff;
-      box-shadow: 0 18px 40px -16px rgba(255, 103, 31, 0.45);
-    }
-
-    .profile-info h2 {
-      margin: 0;
-      font-size: 2.1rem;
-      color: var(--primary);
-      letter-spacing: -0.01em;
-    }
-
-    .profile-info p {
-      margin: 6px 0 0;
-      color: var(--muted);
-      font-size: 1rem;
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(255, 103, 31, 0.2);
+      background: rgba(15, 23, 42, 0.6);
+      color: var(--text);
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
       font-weight: 600;
-      color: var(--primary);
+      font-size: 0.85rem;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.08);
+      width: fit-content;
     }
 
-    .grid-two {
+    .stats-grid {
       display: grid;
-      gap: 18px;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+
+    .stat-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .profile-columns {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
     }
 
     .panel {
-      background: var(--surface);
-      border-radius: 20px;
-      padding: 24px;
-      border: 1px solid rgba(255, 103, 31, 0.12);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 28px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow:
+        inset 0 1px 0 rgba(148, 163, 184, 0.08),
+        0 25px 60px -45px rgba(30, 41, 59, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
 
-    .panel strong {
-      display: block;
-      margin-bottom: 10px;
-      color: var(--primary);
-      font-size: 1rem;
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .panel ul {
+    .panel-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fbbf24;
+      letter-spacing: 0.02em;
+    }
+
+    ul {
       margin: 0;
       padding-left: 18px;
-      color: var(--muted);
+      color: var(--text);
       font-size: 0.95rem;
       line-height: 1.7;
+    }
+
+    ul li + li {
+      margin-top: 6px;
     }
 
     .form-field {
       display: grid;
       gap: 6px;
-      margin-bottom: 14px;
     }
 
     .form-field label {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--muted);
     }
 
     .form-field input,
     .form-field textarea {
-      border-radius: 12px;
-      border: 1px solid rgba(255, 103, 31, 0.22);
-      padding: 0.6rem 0.75rem;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      padding: 0.7rem 0.85rem;
       font-size: 0.95rem;
       font-family: inherit;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(15, 23, 42, 0.6);
       color: var(--text);
+      box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.06);
     }
 
     .form-field textarea {
-      min-height: 80px;
+      min-height: 100px;
       resize: vertical;
     }
 
@@ -244,26 +693,24 @@
       font-size: 0.85rem;
       font-weight: 600;
       color: var(--secondary);
-      margin-top: 8px;
     }
 
     .status.error {
-      color: #b91c1c;
+      color: #fca5a5;
     }
 
     .photo-preview {
       width: 100%;
-      min-height: 160px;
+      min-height: 180px;
       border-radius: 18px;
-      border: 1px dashed rgba(255, 103, 31, 0.3);
-      background: rgba(255, 255, 255, 0.8);
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.55);
       display: grid;
       place-items: center;
       overflow: hidden;
-      margin-bottom: 16px;
       color: var(--muted);
       text-align: center;
-      padding: 12px;
+      padding: 16px;
     }
 
     .photo-preview img {
@@ -277,211 +724,406 @@
       color: var(--muted);
     }
 
-    .btn.alt {
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--primary);
-      border: 1px solid rgba(255, 103, 31, 0.25);
-    }
-
-    .btn.alt:hover {
-      background: rgba(255, 255, 255, 1);
-    }
-
-    .stats-grid {
-      display: grid;
-      gap: 16px;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    }
-
-    .stat-card {
-      padding: 20px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(255, 103, 31, 0.15);
-      display: grid;
-      gap: 6px;
-    }
-
-    .stat-label {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .stat-value {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .nav-links {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .header-actions {
+    .auth-actions,
+    .cta-wrap {
       display: flex;
-      align-items: center;
-      gap: 16px;
       flex-wrap: wrap;
-      justify-content: flex-end;
+      gap: 12px;
     }
 
-    .nav-link {
+    .btn {
       display: inline-flex;
       align-items: center;
-      padding: 8px 14px;
-      border-radius: 12px;
+      justify-content: center;
+      gap: 8px;
+      padding: 0.7rem 1.4rem;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.12);
       font-weight: 600;
       font-size: 0.95rem;
       text-decoration: none;
-      color: var(--muted);
-      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+      color: var(--text);
+      background: rgba(15, 23, 42, 0.6);
+      box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.06);
     }
 
-    .nav-link:hover {
-      background: rgba(255, 103, 31, 0.12);
-      color: var(--primary);
-      box-shadow: 0 6px 16px rgba(255, 103, 31, 0.18);
+    .btn-primary {
+      background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+      color: #0f172a;
+      border-color: rgba(251, 146, 60, 0.4);
+      box-shadow: 0 22px 40px -20px rgba(251, 146, 60, 0.55);
     }
 
-    .nav-link.active {
-      background: linear-gradient(135deg, #FF7A2A 0%, #FF671F 100%);
-      color: #fff;
-      box-shadow: 0 12px 22px rgba(255, 103, 31, 0.25);
-    }
-
-    .nav-link.accent {
-      background: rgba(4, 106, 56, 0.08);
-      color: var(--secondary);
-      border: 1px solid rgba(4, 106, 56, 0.18);
-    }
-
-    .nav-link.accent:hover {
-      background: rgba(4, 106, 56, 0.18);
-      color: var(--secondary);
-    }
-
-    .stat-meta {
-      .auth-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 16px;
-      }
-
-      footer.app-footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 18px 32px;
-        background: rgba(255, 255, 255, 0.85);
-        border-top: 1px solid rgba(255, 103, 31, 0.15);
-        font-size: 0.9rem;
-        color: var(--muted);
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-
-      .footer-links {
-        display: inline-flex;
-        gap: 14px;
-        flex-wrap: wrap;
-      }
-
-      .footer-links a {
-        color: var(--muted);
-        text-decoration: none;
-        font-weight: 600;
-      }
-
-      .footer-links a:hover {
-        color: var(--primary);
-      }
+    .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 20px rgba(4, 106, 56, 0.18);
+      background: linear-gradient(135deg, #fbbf24 0%, #fb923c 100%);
+      box-shadow: 0 26px 48px -18px rgba(251, 146, 60, 0.65);
+    }
+
+    .btn-secondary {
+      background: rgba(74, 222, 128, 0.14);
+      color: var(--secondary);
+      border-color: rgba(74, 222, 128, 0.28);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(74, 222, 128, 0.24);
+      border-color: rgba(74, 222, 128, 0.42);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 32px -20px rgba(74, 222, 128, 0.45);
     }
 
     .btn-outline {
-      background: rgba(255, 255, 255, 0.9);
-      border-color: rgba(255, 103, 31, 0.35);
-      color: var(--primary);
+      background: rgba(15, 23, 42, 0.55);
+      border-color: rgba(148, 163, 184, 0.22);
+      color: var(--text);
     }
 
     .btn-outline:hover {
-      background: rgba(255, 255, 255, 1);
-      border-color: rgba(255, 103, 31, 0.6);
+      background: rgba(15, 23, 42, 0.75);
+      border-color: rgba(251, 146, 60, 0.4);
       transform: translateY(-2px);
-      box-shadow: 0 10px 20px rgba(255, 103, 31, 0.15);
+      box-shadow: 0 18px 36px -24px rgba(30, 41, 59, 0.8);
     }
 
     .btn:focus-visible {
-      outline: 3px solid rgba(255, 103, 31, 0.35);
+      outline: 3px solid rgba(251, 146, 60, 0.35);
       outline-offset: 2px;
     }
 
-    @media (max-width: 920px) {
-      .profile-header {
+    .compliance-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .compliance-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .badge-positive,
+    .badge-warning,
+    .badge-critical,
+    .badge-neutral {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.6);
+      color: var(--text);
+      box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.08);
+    }
+
+    .badge-positive {
+      background: rgba(74, 222, 128, 0.16);
+      border-color: rgba(74, 222, 128, 0.32);
+      color: #4ade80;
+    }
+
+    .badge-warning {
+      background: rgba(251, 146, 60, 0.16);
+      border-color: rgba(251, 146, 60, 0.32);
+      color: #fb923c;
+    }
+
+    .badge-neutral {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.32);
+      color: #38bdf8;
+    }
+
+    .badge-critical {
+      background: rgba(248, 113, 113, 0.16);
+      border-color: rgba(248, 113, 113, 0.32);
+      color: #f87171;
+    }
+
+    footer.app-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px clamp(24px, 5vw, 48px);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(2, 6, 23, 0.9));
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: inline-flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+      opacity: 1;
+    }
+
+    @media (max-width: 1200px) {
+      .profile-overview {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .header-main {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .header-right {
+        align-items: flex-start;
+      }
+
+      .control-row,
+      .quick-stats,
+      .header-links {
+        justify-content: flex-start;
+      }
+
+      .profile-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .brand-row {
+        align-items: flex-start;
+      }
+
+      .info-row {
+        gap: 12px;
+      }
+
+      .info-chip {
+        width: 100%;
+      }
+
+      .status-right {
+        justify-content: space-between;
+        width: 100%;
       }
     }
 
     @media (max-width: 640px) {
       body {
-        padding: 16px;
+        padding: 24px 16px 48px;
       }
 
-      header.app-header {
-        padding: 24px 20px 16px;
+      .container {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .header-main {
+        padding: 28px 0 22px;
+      }
+
+      .header-right {
+        width: 100%;
+      }
+
+      .brand-circle {
+        width: 60px;
+        height: 60px;
+        font-size: 1.9rem;
+      }
+
+      .brand-meta {
+        gap: 8px;
+        flex-direction: column;
+        align-items: flex-start;
       }
 
       main {
-        padding: 28px 20px;
+        padding: 32px 20px 28px;
+      }
+
+      .control-row,
+      .quick-stats,
+      .header-links {
+        gap: 8px;
+        width: 100%;
+      }
+
+      .quick-stats,
+      .header-links {
+        justify-content: space-between;
+      }
+
+      .link-pill {
+        flex: 1 1 calc(50% - 8px);
+        justify-content: center;
+      }
+
+      .status-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .status-right {
+        justify-content: flex-start;
+        width: 100%;
       }
 
       footer.app-footer {
-        padding: 16px 20px;
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .quick-stats {
+        flex-direction: column;
+      }
+
+      .stat-card {
+        width: 100%;
+        text-align: left;
+      }
+
+      .header-links {
+        gap: 6px;
+      }
+
+      .link-pill {
+        flex: 1 1 100%;
+      }
+
+      .status-right {
+        gap: 8px;
       }
     }
   </style>
 </head>
 <body>
   <div class="layout">
-    <header class="app-header">
-      <div class="brand">
-        <div class="brand-badge">👨‍🌾</div>
-        <div>
-          <h1>Mandi-Mitra</h1>
-          <span>Farmer profile console</span>
+    <header class="app-header tricolor-border-bottom">
+      <div class="container">
+        <div class="header-main">
+          <div class="header-left">
+            <div class="brand-row">
+              <div class="brand-icon">
+                <div class="brand-circle">👤</div>
+                <div class="brand-check">✓</div>
+              </div>
+              <div class="brand-copy">
+                <h1>Mandi-Mitra</h1>
+                <div class="brand-meta">
+                  <span class="tagline-badge">Farmer enterprise dossier</span>
+                  <span class="live-badge">LIVE</span>
+                  <span class="mandi-badge" id="profile-pill">Profile status</span>
+                </div>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="info-chip">
+                <span class="chip-icon">🆔</span>
+                <div>
+                  <span class="chip-label">Signed in farmer</span>
+                  <span class="chip-sub"><span data-user-name>Loading farmer…</span> · <span data-user-account>Session pending</span></span>
+                </div>
+              </div>
+              <div class="info-chip">
+                <span class="chip-icon">🌐</span>
+                <div>
+                  <span class="chip-label" id="current-time">--:-- --</span>
+                  <span class="chip-sub" id="current-date">Updating...</span>
+                </div>
+              </div>
+              <div class="info-chip">
+                <span class="chip-icon">📊</span>
+                <div>
+                  <span class="chip-label">Preferred cluster</span>
+                  <span class="chip-sub">Kalupur · Jamalpur · Naroda</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="control-row">
+              <button type="button" class="control-button">🌐 English</button>
+              <button type="button" class="control-button">🌓 Dark</button>
+            </div>
+            <div class="quick-stats">
+              <div class="stat-card">
+                <span class="stat-value" id="stat-annual-revenue">₹0</span>
+                <span class="stat-label">FY Revenue</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value" id="stat-on-time">0%</span>
+                <span class="stat-label">On-time arrivals</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value" id="stat-contracts">0</span>
+                <span class="stat-label">Active contracts</span>
+              </div>
+            </div>
+            <div class="header-links" aria-label="Primary">
+              <a class="link-pill" href="/">Dashboard</a>
+              <a class="link-pill" href="/navigation.html">Navigate</a>
+              <a class="link-pill" href="/compare.html">Compare</a>
+              <a class="link-pill active" href="/profile.html" aria-current="page">Profile</a>
+              <a class="link-pill accent" href="/auth.html?next=/profile.html" id="header-auth-link">Sign in</a>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="header-actions">
-        <nav class="nav-links" aria-label="Primary">
-          <a class="nav-link" href="/">Dashboard</a>
-          <a class="nav-link" href="/navigation.html">Navigate</a>
-          <a class="nav-link" href="/compare.html">Compare</a>
-          <a class="nav-link active" href="/profile.html" aria-current="page">Profile</a>
-          <a class="nav-link accent" href="/auth.html?next=/profile.html" id="header-auth-link">Sign in</a>
-        </nav>
+      <div class="status-bar">
+        <div class="container status-inner">
+          <div class="status-left">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-text">Profile verified</span>
+            <span class="status-meta">Enterprise tier · Next audit in 28 days</span>
+          </div>
+          <div class="status-right">
+            <span class="status-pill positive">🏆 4.7 rating</span>
+            <span class="status-pill neutral">📈 92% AI adoption</span>
+            <span class="status-pill warning">🧾 GST filing due 14 Feb</span>
+          </div>
+        </div>
       </div>
     </header>
 
     <main>
-      <section class="profile-header">
-        <div class="avatar-card">
-          <div class="avatar" id="profile-initials">MM</div>
-          <p style="margin-top:16px; color: var(--muted); font-size:0.9rem; text-align:center;">Verified partner since 2015</p>
-        </div>
-        <div class="profile-info">
-          <h2 id="profile-name">Loading farmer...</h2>
-          <p id="profile-location">Fetching location...</p>
-          <div class="pill" id="profile-pill">Preferred seller</div>
+      <div class="section-intro">
+        <p class="meta" id="timestamp"></p>
+        <h2 class="mandi-heading">Farmer enterprise profile</h2>
+        <p class="mandi-subheading">Comprehensive overview for compliance, credit, and operations teams.</p>
+      </div>
+
+      <section class="profile-overview">
+        <div class="profile-card">
+          <div class="profile-avatar" id="profile-initials">MM</div>
+          <p class="profile-verified">Verified partner since 2015</p>
           <div class="chip-row" id="profile-tags"></div>
-          <div class="stats-grid" style="margin-top: 20px;">
+        </div>
+        <div class="profile-summary">
+          <h2 class="profile-name" id="profile-name">Loading farmer...</h2>
+          <p class="profile-location" id="profile-location">Fetching location...</p>
+          <div class="stats-grid">
             <div class="stat-card">
               <span class="stat-label">Annual revenue</span>
               <span class="stat-value" id="profile-revenue">₹--</span>
@@ -490,7 +1132,7 @@
             <div class="stat-card">
               <span class="stat-label">Average rating</span>
               <span class="stat-value" id="profile-rating">4.7</span>
-              <span class="stat-meta">Transporters feedback</span>
+              <span class="stat-meta">Transporter & mandi feedback</span>
             </div>
             <div class="stat-card">
               <span class="stat-label">AI reliability</span>
@@ -501,9 +1143,12 @@
         </div>
       </section>
 
-      <section class="grid-two">
+      <section class="profile-columns">
         <div class="panel">
-          <strong>Account sync</strong>
+          <div class="panel-header">
+            <h3 class="panel-title">Account sync</h3>
+            <span class="badge-positive">Secure</span>
+          </div>
           <p class="status" id="auth-status">Checking your session...</p>
           <div class="auth-actions">
             <a class="btn btn-primary" href="/auth.html?next=/profile.html" id="manage-account">Open account portal</a>
@@ -512,67 +1157,114 @@
           <p class="note" id="sync-note">Stay signed in to sync profile updates across your devices.</p>
         </div>
         <div class="panel">
-          <strong>Profile photo</strong>
+          <div class="panel-header">
+            <h3 class="panel-title">Profile photo</h3>
+            <span class="badge-warning">Pending upload</span>
+          </div>
           <div class="photo-preview" id="photo-preview">Upload a recent profile photo</div>
           <form id="photo-form" enctype="multipart/form-data">
             <div class="form-field">
               <label for="photo-input">Choose image</label>
               <input id="photo-input" type="file" name="photo" accept="image/*" required />
             </div>
-            <button type="submit" class="btn btn-secondary">Upload photo</button>
-            <p class="note">Accepted formats: JPG, PNG · Max 5MB</p>
+            <div class="auth-actions">
+              <button type="submit" class="btn btn-secondary">Upload photo</button>
+              <p class="note">Accepted formats: JPG, PNG · Max 5MB</p>
+            </div>
           </form>
           <p class="status" id="photo-status"></p>
         </div>
       </section>
 
-      <section class="panel">
-        <strong>Update basic details</strong>
-        <form id="profile-form">
-          <div class="form-field">
-            <label for="profile-name-input">Farmer name</label>
-            <input id="profile-name-input" name="name" type="text" placeholder="Mahendra Patel" required />
+      <section class="profile-columns">
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Compliance & documentation</h3>
+            <span class="badge-positive">Up to date</span>
           </div>
-          <div class="form-field">
-            <label for="profile-location-input">Location</label>
-            <input id="profile-location-input" name="location" type="text" placeholder="Sanand, Ahmedabad" required />
+          <div class="compliance-grid">
+            <div class="compliance-item">
+              <span>KYC & Aadhaar verification</span>
+              <span class="badge-positive">✓ Verified</span>
+            </div>
+            <div class="compliance-item">
+              <span>FPO membership certificate</span>
+              <span class="badge-positive">✓ Active</span>
+            </div>
+            <div class="compliance-item">
+              <span>GST & invoicing readiness</span>
+              <span class="badge-warning">⬤ Review Feb 2026</span>
+            </div>
+            <div class="compliance-item">
+              <span>Crop insurance coverage</span>
+              <span class="badge-positive">✓ Cover till Sep 2026</span>
+            </div>
           </div>
-          <div class="form-field">
-            <label for="profile-tags-input">Tags (comma separated)</label>
-            <input id="profile-tags-input" name="tags" type="text" placeholder="Premium cotton partner, Viksit Bharat cohort" />
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Update core details</h3>
+            <span class="badge-neutral">Live</span>
           </div>
-          <div class="form-field">
-            <label for="profile-contact-input">Contact lines (one per line)</label>
-            <textarea id="profile-contact-input" name="contact" placeholder="Mobile: +91..."></textarea>
-          </div>
-          <div class="form-field">
-            <label for="profile-operations-input">Operations (one per line)</label>
-            <textarea id="profile-operations-input" name="operations" placeholder="Fleet: 1 mini-truck"></textarea>
-          </div>
-          <button type="submit" class="btn btn-outline">Save profile details</button>
-        </form>
-        <p class="status" id="profile-status"></p>
+          <form id="profile-form">
+            <div class="form-field">
+              <label for="profile-name-input">Farmer name</label>
+              <input id="profile-name-input" name="name" type="text" placeholder="Mahendra Patel" required />
+            </div>
+            <div class="form-field">
+              <label for="profile-location-input">Location</label>
+              <input id="profile-location-input" name="location" type="text" placeholder="Sanand, Ahmedabad" required />
+            </div>
+            <div class="form-field">
+              <label for="profile-tags-input">Tags (comma separated)</label>
+              <input id="profile-tags-input" name="tags" type="text" placeholder="Premium cotton partner, Viksit Bharat cohort" />
+            </div>
+            <div class="form-field">
+              <label for="profile-contact-input">Contact lines (one per line)</label>
+              <textarea id="profile-contact-input" name="contact" placeholder="Mobile: +91..."></textarea>
+            </div>
+            <div class="form-field">
+              <label for="profile-operations-input">Operations (one per line)</label>
+              <textarea id="profile-operations-input" name="operations" placeholder="Fleet: 1 mini-truck"></textarea>
+            </div>
+            <button type="submit" class="btn btn-outline">Save profile details</button>
+          </form>
+          <p class="status" id="profile-status"></p>
+        </div>
       </section>
 
-      <section class="grid-two">
+      <section class="profile-columns">
         <div class="panel">
-          <strong>Contact & support</strong>
+          <div class="panel-header">
+            <h3 class="panel-title">Contact directory</h3>
+            <span class="badge-positive">Always on</span>
+          </div>
           <ul id="profile-contact"></ul>
         </div>
         <div class="panel">
-          <strong>Operational readiness</strong>
+          <div class="panel-header">
+            <h3 class="panel-title">Operational readiness</h3>
+            <span class="badge-positive">Priority lane</span>
+          </div>
           <ul id="profile-operations"></ul>
         </div>
       </section>
 
-      <section class="panel">
-        <strong>Season insights</strong>
-        <ul id="profile-insights"></ul>
-      </section>
-
-      <section class="panel">
-        <strong>Upcoming goals</strong>
-        <ul id="profile-goals"></ul>
+      <section class="profile-columns">
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Season insights</h3>
+            <span class="badge-warning">AI briefing</span>
+          </div>
+          <ul id="profile-insights"></ul>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Strategic objectives</h3>
+            <span class="badge-positive">Vision 2026</span>
+          </div>
+          <ul id="profile-goals"></ul>
+        </div>
       </section>
 
       <div class="cta-wrap">
@@ -581,6 +1273,7 @@
         <a class="btn btn-outline" href="/" id="back-link">← Back to dashboard</a>
       </div>
     </main>
+
     <footer class="app-footer">
       <span>© 2026 Mandi-Mitra · Empowering Bharat's farmers</span>
       <div class="footer-links">
@@ -608,6 +1301,8 @@
         revenue: 820000,
         rating: 4.7,
         aiReliability: 92,
+        onTimePerformance: 97,
+        activeContracts: 12,
         contact: [
           'Mobile: +91 98765 43210',
           'WhatsApp: Same as mobile',
@@ -634,8 +1329,8 @@
         photoUrl: null
       };
 
-  let currentProfile = JSON.parse(JSON.stringify(defaultProfile));
-  let currentUser = null;
+      let currentProfile = JSON.parse(JSON.stringify(defaultProfile));
+      let currentUser = null;
 
       const elements = {
         name: document.getElementById('profile-name'),
@@ -665,7 +1360,12 @@
         syncNote: document.getElementById('sync-note'),
         manageAccount: document.getElementById('manage-account'),
         headerAuthLink: document.getElementById('header-auth-link'),
-        backLink: document.getElementById('back-link')
+        backLink: document.getElementById('back-link'),
+        statAnnualRevenue: document.getElementById('stat-annual-revenue'),
+        statOnTime: document.getElementById('stat-on-time'),
+        statContracts: document.getElementById('stat-contracts'),
+        timeLabel: document.getElementById('current-time'),
+        dateLabel: document.getElementById('current-date')
       };
 
       const loadLocalProfile = () => {
@@ -769,10 +1469,12 @@
       const renderPhoto = (photoUrl, initials) => {
         const avatar = elements.initials;
         avatar.innerHTML = '';
-        avatar.style.color = '#fff';
+        avatar.style.color = '#0f172a';
 
         if (photoUrl) {
-          const fullUrl = photoUrl.startsWith('http') ? photoUrl : `${API_BASE}${photoUrl}`;
+          const fullUrl = photoUrl.startsWith('http') || photoUrl.startsWith('data:')
+            ? photoUrl
+            : `${API_BASE}${photoUrl}`;
           elements.photoPreview.innerHTML = `<img src="${fullUrl}" alt="Profile photo" />`;
           const img = document.createElement('img');
           img.src = fullUrl;
@@ -785,26 +1487,64 @@
           avatar.style.background = 'transparent';
         } else {
           elements.photoPreview.textContent = 'Upload a recent profile photo';
-          avatar.style.background = 'linear-gradient(135deg, #FF671F 0%, #FFFFFF 45%, #046A38 100%)';
+          avatar.style.background = 'linear-gradient(135deg, #fb923c 0%, #fee2b7 45%, #4ade80 100%)';
           avatar.textContent = initials ?? 'MM';
         }
       };
 
       const renderProfile = (profile) => {
-        currentProfile = profile;
-        elements.name.textContent = profile.name;
-        elements.location.textContent = profile.location;
-        elements.revenue.textContent = `₹${Number(profile.revenue ?? 0).toLocaleString('en-IN')}`;
-        elements.rating.textContent = Number(profile.rating ?? 0).toFixed(1);
-        elements.ai.textContent = `${profile.aiReliability ?? 0}%`;
-        renderTags(profile.tags ?? []);
-        renderList(profile.contact ?? [], elements.contact);
-        renderList(profile.operations ?? [], elements.operations);
-        renderList(profile.insights ?? [], elements.insights);
-        renderList(profile.goals ?? [], elements.goals);
-        renderPhoto(profile.photoUrl, profile.initials);
+        const derivedInitials = (profile.initials && profile.initials.trim())
+          ? profile.initials.trim().slice(0, 2).toUpperCase()
+          : (profile.name || 'MM')
+              .split(' ')
+              .filter(Boolean)
+              .map((part) => part[0])
+              .join('')
+              .slice(0, 2)
+              .toUpperCase();
 
-        const updatedAt = profile.updatedAt ? new Date(profile.updatedAt) : new Date();
+        const newProfile = { ...profile, initials: derivedInitials };
+        currentProfile = newProfile;
+
+        const revenueValue = Number(newProfile.revenue ?? 0);
+        const ratingValue = Number(newProfile.rating ?? 0);
+        const aiValue = newProfile.aiReliability ?? 0;
+        const onTime = newProfile.onTimePerformance ?? '--';
+        const contracts = newProfile.activeContracts ?? '--';
+
+        elements.name.textContent = newProfile.name;
+        elements.location.textContent = newProfile.location;
+        elements.revenue.textContent = `₹${revenueValue.toLocaleString('en-IN')}`;
+        elements.rating.textContent = ratingValue ? ratingValue.toFixed(1) : '--';
+        elements.ai.textContent = typeof aiValue === 'number' ? `${aiValue}%` : aiValue;
+
+        if (elements.statAnnualRevenue) {
+          elements.statAnnualRevenue.textContent = `₹${revenueValue.toLocaleString('en-IN')}`;
+        }
+        if (elements.statOnTime) {
+          elements.statOnTime.textContent = typeof onTime === 'number' ? `${onTime}%` : onTime;
+        }
+        if (elements.statContracts) {
+          elements.statContracts.textContent = typeof contracts === 'number' ? `${contracts}` : contracts;
+        }
+
+        renderTags(newProfile.tags ?? []);
+        renderList(newProfile.contact ?? [], elements.contact);
+
+        const readinessSummary = Array.isArray(newProfile.inventoryReadiness?.summary)
+          ? newProfile.inventoryReadiness.summary.filter((line) => typeof line === 'string' && line.trim().length > 0)
+          : [];
+        const manualOperations = Array.isArray(newProfile.operations)
+          ? newProfile.operations.filter((line) => typeof line === 'string' && line.trim().length > 0)
+          : [];
+        const combinedOperations = [...readinessSummary, ...manualOperations].filter((line, index, array) => array.indexOf(line) === index);
+
+        renderList(combinedOperations, elements.operations);
+        renderList(newProfile.insights ?? [], elements.insights);
+        renderList(newProfile.goals ?? [], elements.goals);
+        renderPhoto(newProfile.photoUrl, derivedInitials);
+
+        const updatedAt = newProfile.updatedAt ? new Date(newProfile.updatedAt) : new Date();
         elements.pill.textContent = `Updated ${updatedAt.toLocaleString('en-IN', {
           hour: 'numeric',
           minute: '2-digit',
@@ -813,13 +1553,13 @@
           day: 'numeric'
         })}`;
 
-        elements.nameInput.value = profile.name ?? '';
-        elements.locationInput.value = profile.location ?? '';
-        elements.tagsInput.value = (profile.tags ?? []).join(', ');
-        elements.contactInput.value = (profile.contact ?? []).join('\n');
-        elements.operationsInput.value = (profile.operations ?? []).join('\n');
+        elements.nameInput.value = newProfile.name ?? '';
+        elements.locationInput.value = newProfile.location ?? '';
+        elements.tagsInput.value = (newProfile.tags ?? []).join(', ');
+        elements.contactInput.value = (newProfile.contact ?? []).join('\n');
+  elements.operationsInput.value = manualOperations.join('\n');
 
-        saveLocalProfile(profile);
+        saveLocalProfile(newProfile);
       };
 
       const storePhotoLocally = (file) => {
@@ -844,6 +1584,31 @@
         };
         reader.readAsDataURL(file);
       };
+
+      const updateClock = () => {
+        const now = new Date();
+        if (elements.timeLabel) {
+          elements.timeLabel.textContent = `${now.toLocaleTimeString('en-IN', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true,
+            timeZone: 'Asia/Kolkata'
+          })} IST`;
+        }
+        if (elements.dateLabel) {
+          elements.dateLabel.textContent = now.toLocaleDateString('en-IN', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            timeZone: 'Asia/Kolkata'
+          });
+        }
+      };
+
+      updateClock();
+      setInterval(updateClock, 1000);
 
       const checkServerAvailability = async () => {
         try {
@@ -886,7 +1651,7 @@
             throw new Error(`Profile load failed (${response.status})`);
           }
           const profile = await response.json();
-          renderProfile(profile);
+          renderProfile({ ...defaultProfile, ...profile });
           setStatus(elements.profileStatus, 'Profile synced with server');
         } catch (error) {
           setStatus(elements.profileStatus, `Using offline profile data (${error.message})`, true);
@@ -1018,7 +1783,7 @@
           }
 
           const data = await response.json();
-          renderProfile(data.profile);
+          renderProfile({ ...currentProfile, ...data.profile });
           setStatus(elements.photoStatus, 'Photo updated successfully');
           event.target.reset();
         } catch (error) {
@@ -1078,7 +1843,7 @@
           }
 
           const data = await response.json();
-          renderProfile(data.profile);
+          renderProfile({ ...currentProfile, ...data.profile });
           setStatus(elements.profileStatus, 'Profile saved successfully');
         } catch (error) {
           const updated = {
@@ -1097,6 +1862,18 @@
           history.back();
         }
       });
+
+      const timestamp = new Date().toLocaleString('en-IN', {
+        hour: 'numeric',
+        minute: '2-digit',
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric'
+      });
+      const timestampEl = document.getElementById('timestamp');
+      if (timestampEl) {
+        timestampEl.textContent = `Live dossier · ${timestamp}`;
+      }
 
       fetchSession();
       fetchProfile();

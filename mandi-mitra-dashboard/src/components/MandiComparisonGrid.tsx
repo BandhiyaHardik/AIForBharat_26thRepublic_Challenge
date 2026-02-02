@@ -189,17 +189,16 @@ export const MandiComparisonGrid: React.FC<MandiComparisonGridProps> = ({
       </div>
 
       {/* Comparison Grid */}
-      <div className="grid grid-cols-1 justify-items-center gap-6 auto-rows-auto md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
+      <div className="grid grid-cols-1 gap-6 auto-rows-auto sm:grid-cols-2 lg:[grid-template-columns:repeat(auto-fit,minmax(320px,1fr))] xl:gap-8">
         {mandis.map((mandi) => {
           const profit = profitCalculations[mandi.id];
           return (
-            <div key={mandi.id} className="flex h-full w-full justify-center">
-              <MandiCard
-                mandi={{ ...mandi, calc: profit }}
-                onNavigate={onNavigate}
-                className="h-full"
-              />
-            </div>
+            <MandiCard
+              key={mandi.id}
+              mandi={{ ...mandi, calc: profit }}
+              onNavigate={onNavigate}
+              className="h-full w-full"
+            />
           );
         })}
       </div>

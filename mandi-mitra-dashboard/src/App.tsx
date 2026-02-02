@@ -1,4 +1,5 @@
 import React from 'react';
+import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { TrendingUp, MapPin, Bell, Sparkles } from 'lucide-react';
 import LoadingSpinner from './components/LoadingSpinner';
@@ -6,14 +7,51 @@ import Header from './components/Header';
 import AIRecommendationCard from './components/AIRecommendationCard';
 import MarketIntelligencePanel from './components/MarketIntelligencePanel';
 import MandiComparisonGrid from './components/MandiComparisonGrid';
+import MarketAlertsCenter from './components/MarketAlertsCenter';
+import InventoryDashboard from './components/InventoryDashboard';
 import ErrorBoundary from './components/ErrorBoundary';
 import ThemeProvider from './contexts/ThemeContext';
+import { useAuth } from './contexts/AuthContext';
+import AdminDashboard from './components/admin/AdminDashboard';
+import AdminAuthGate from './components/admin/AdminAuthGate';
 import { farmerProfile } from './services/mockData';
 import './App.css';
 
-function AppContent() {
+function FarmerDashboard() {
   const { t, ready } = useTranslation();
   const [isLoading, setIsLoading] = React.useState(true);
+  const { state: authState, logout } = useAuth();
+  const [alertsOpen, setAlertsOpen] = React.useState(false);
+  const navigate = useNavigate();
+
+  const redirectToAuth = React.useCallback(() => {
+    const next = encodeURIComponent(`${window.location.pathname}${window.location.search}${window.location.hash}`);
+    window.location.replace(`/auth.html?next=${next}`);
+  }, []);
+
+  const handleLogout = React.useCallback(() => {
+    setAlertsOpen(false);
+    logout();
+    redirectToAuth();
+  }, [logout, redirectToAuth]);
+
+  const handleMarketAlerts = React.useCallback(() => {
+    setAlertsOpen(true);
+  }, []);
+
+  const handleCloseAlerts = React.useCallback(() => {
+    setAlertsOpen(false);
+  }, []);
+
+  const handleOpenAdmin = React.useCallback(() => {
+    navigate('/admin');
+  }, [navigate]);
+
+  React.useEffect(() => {
+    if (!authState.isAuthenticated) {
+      setAlertsOpen(false);
+    }
+  }, [authState.isAuthenticated]);
 
   // Simulate loading for better UX
   React.useEffect(() => {
@@ -24,6 +62,68 @@ function AppContent() {
       return () => clearTimeout(timer);
     }
   }, [ready]);
+
+  const storedName = authState.raw?.name;
+  const displayName =
+    typeof storedName === 'string' && storedName.trim().length > 0
+      ? storedName
+      : farmerProfile.name.en;
+
+  const accountLabel = authState.account ?? 'Secured session';
+
+  React.useEffect(() => {
+    if (!authState.isAuthenticated) {
+      return;
+    }
+
+    if (typeof window === 'undefined' || !window.mandiIdentity) {
+      return;
+    }
+
+    window.mandiIdentity?.apply?.({
+      name: displayName,
+      account: accountLabel,
+    });
+  }, [authState.isAuthenticated, displayName, accountLabel]);
+
+  if (!authState.isAuthenticated) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-950 px-4 text-slate-100">
+        <div className="max-w-md space-y-6 text-center">
+          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-orange-500/10 text-3xl text-orange-300">
+            🔒
+          </div>
+          <div className="space-y-3">
+            <h1 className="text-2xl font-bold text-orange-200">Secure session required</h1>
+            <p className="text-sm text-slate-300">
+              Your login is not active right now. Please sign in through the Mandi-Mitra account portal to view farmer intelligence and mandi analytics.
+            </p>
+            {authState.error && (
+              <p className="rounded-lg border border-orange-400/40 bg-orange-500/10 px-3 py-2 text-xs text-orange-200">
+                {authState.error}
+              </p>
+            )}
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={redirectToAuth}
+            >
+              Go to secure login
+            </button>
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={() => window.location.reload()}
+            >
+              Retry session check
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   // Show loading spinner while translations are loading
   if (!ready || isLoading) {
@@ -55,10 +155,6 @@ function AppContent() {
 
   const handleViewProfile = () => {
     window.location.assign('/profile.html');
-  };
-
-  const handleMarketAlerts = () => {
-    alert('🔔 Market Alerts center would open here!\n\n📈 Features to implement:\n• Price notifications\n• Weather alerts\n• Traffic updates\n• Custom alert preferences');
   };
 
   const handleCompareMarkets = () => {
@@ -121,11 +217,16 @@ function AppContent() {
         <Header
           onViewProfile={handleViewProfile}
           onMarketAlerts={handleMarketAlerts}
+          onLogout={handleLogout}
+          farmerName={displayName}
+          accountId={accountLabel}
+          isAdmin={authState.role === 'admin'}
+          onAdminDashboard={authState.role === 'admin' ? handleOpenAdmin : undefined}
           className="border-b border-slate-800 bg-slate-950/95"
         />
 
-        <main className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 py-8 lg:px-6 lg:py-12">
-          <section className="grid gap-8 xl:grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)]">
+  <main className="mx-auto flex w-full max-w-[1600px] flex-col gap-12 px-4 py-8 lg:px-6 lg:py-12">
+          <section className="grid gap-8 lg:grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)]">
             <div className="space-y-8">
               <div className="rounded-3xl border border-slate-800 bg-slate-900/90 p-8 shadow-[0_40px_80px_-40px_rgba(15,23,42,0.9)]">
                 <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)] lg:items-start">
@@ -136,9 +237,9 @@ function AppContent() {
                       </div>
                       <div>
                         <p className="text-xs font-semibold uppercase tracking-[0.28em] text-slate-400">Welcome back</p>
-                        <h1 className="text-3xl font-bold text-orange-300">{farmerProfile.name.en}</h1>
+                        <h1 className="text-3xl font-bold text-orange-300">{displayName}</h1>
                         <p className="text-sm text-slate-400 lg:text-base">
-                          {farmerProfile.location} • {farmerProfile.currentLoad}kg load ready
+                          {farmerProfile.location} • {farmerProfile.currentLoad}kg load ready • {accountLabel}
                         </p>
                       </div>
                     </div>
@@ -282,6 +383,8 @@ function AppContent() {
               </div>
             </aside>
           </section>
+
+          <InventoryDashboard />
         </main>
 
         <div className="fixed bottom-6 right-6 z-50">
@@ -331,15 +434,36 @@ function AppContent() {
             </div>
           </div>
         </footer>
+        <MarketAlertsCenter open={alertsOpen} onClose={handleCloseAlerts} />
       </div>
     </ErrorBoundary>
+  );
+}
+
+function AppRoutes() {
+  const { state: authState } = useAuth();
+  const fallbackTarget = authState.role === 'admin' ? '/admin' : '/';
+
+  return (
+    <Routes>
+      <Route path="/" element={<FarmerDashboard />} />
+      <Route
+        path="/admin"
+        element={
+          <AdminAuthGate>
+            <AdminDashboard />
+          </AdminAuthGate>
+        }
+      />
+      <Route path="*" element={<Navigate to={fallbackTarget} replace />} />
+    </Routes>
   );
 }
 
 function App() {
   return (
     <ThemeProvider>
-      <AppContent />
+      <AppRoutes />
     </ThemeProvider>
   );
 }

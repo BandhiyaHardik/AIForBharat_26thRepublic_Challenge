@@ -32,7 +32,7 @@ const AIRecommendationCard: React.FC = () => {
 
             <div className="grid grid-cols-3 gap-4">
               <div className="text-center glass p-4 rounded-xl">
-                <div className="text-2xl font-bold">{best.aiScore}%</div>
+                <div className="text-2xl font-bold">{typeof best.aiScore === 'number' ? `${best.aiScore}%` : '—'}</div>
                 <div className="text-sm opacity-75">{t('ai.confidence')}</div>
               </div>
               <div className="text-center glass p-4 rounded-xl">

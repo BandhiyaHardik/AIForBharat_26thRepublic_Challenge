@@ -58,9 +58,7 @@ const MandiCard: React.FC<Props> = ({ mandi, onNavigate, className = '' }) => {
 
   return (
     <div
-      className={`relative flex h-full w-full max-w-[430px] sm:min-w-[320px] md:min-w-[340px] flex-col overflow-hidden rounded-[30px] border border-[#ff9933]/35 bg-[#040b1a] text-slate-100 shadow-[0_50px_120px_-50px_rgba(8,15,35,0.9)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_60px_140px_-55px_rgba(8,15,35,0.95)] ${
-        mandi.isBestChoice ? 'ring-2 ring-[#138808]/60 ring-offset-4 ring-offset-[#040b1a]' : ''
-      } ${className}`}
+      className={`relative flex h-full w-full flex-col overflow-hidden rounded-[30px] border border-[#ff9933]/35 bg-[#040b1a] text-slate-100 shadow-[0_50px_120px_-50px_rgba(8,15,35,0.9)] ring-1 ring-[#ff9933]/25 ring-offset-[3px] ring-offset-[#040b1a] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_60px_140px_-55px_rgba(8,15,35,0.95)] xl:max-w-[520px] ${className}`}
     >
       {/* Outer glow */}
       <div className="pointer-events-none absolute inset-0 rounded-[30px] border border-[#ff9933]/45" />
@@ -131,7 +129,9 @@ const MandiCard: React.FC<Props> = ({ mandi, onNavigate, className = '' }) => {
             <dt className="flex items-center gap-2 text-slate-500">
               <GaugeCircle className="h-4 w-4 text-[#ff9933]" /> AI Score
             </dt>
-            <dd className="mt-2 text-lg font-semibold text-slate-100">{mandi.aiScore}%</dd>
+              <dd className="mt-2 text-lg font-semibold text-slate-100">
+                {typeof mandi.aiScore === 'number' ? `${mandi.aiScore}%` : '—'}
+              </dd>
             <span className="text-xs text-slate-500">Confidence level</span>
           </div>
 
